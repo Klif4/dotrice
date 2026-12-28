@@ -1,0 +1,33 @@
+-- Hyprland side of the panels: loads the shortcuts and rules of each one, and starts them.
+-- Loaded by ../custom.lua. After a change here: hyprctl reload
+
+local root = os.getenv("HOME") .. "/.config/panels/"
+
+-- Each panel loads on its own: an error in one does not block the others.
+for _, name in ipairs({
+    "control-center",
+    "clipboard",
+    "capture",
+    "launcher",
+    "wallpapers",
+    "notes",
+    "notifications",
+    "workspaces",
+    "pomodoro",
+    "usage",
+    "system",
+    "calendar",
+    "shortcuts",
+}) do
+    local path = root .. name .. "/" .. name .. ".lua"
+    local ok, err = pcall(dofile, path)
+    if not ok then
+        print("panel " .. name .. ": " .. tostring(err))
+        hl.exec_cmd("notify-send -u critical 'Panel not loaded: " .. name .. "' 'Error in " .. path .. "'")
+    end
+end
+
+-- Start "quickshell", not "qs": ml4w-autostart runs "killall qs".
+hl.on("hyprland.start", function()
+    hl.exec_cmd("quickshell -p ~/.config/panels")
+end)

@@ -4,9 +4,11 @@ My layer on top of Hyprland and the ML4W dotfiles, organised by domain.
 
 - `custom.lua`: entry point, loads every domain
 - `hyprland/<domain>/`: how the desktop behaves (shortcuts, rules, scripts)
+- `panels/`: the Quickshell panels, one folder per panel (`.qml`, commands, `.lua` for its shortcut)
+- `panels/shared/`: look and window shared by all the panels
 - `install.sh`: creates the links
 
-The panels are still in `~/.config/panels`, in their own repository.
+To add a panel: its folder, then one line in `panels/shell.qml` and one in `panels/hyprland.lua`.
 
 ## Required in ML4W's `~/.config/hypr/hyprland.lua`
 

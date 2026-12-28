@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Stands in for swaync-client (link in ~/.local/bin), which waits forever when
+# SwayNC is not running: ML4W calls it at each wallpaper or theme change, and
+# its status bar uses it for the bell. If SwayNC runs, the real one is used
+# (never for the bell: the real one would keep starting SwayNC again).
+if [[ " $* " != *" -swb "* && " $* " != *" --subscribe-waybar "* ]] && pgrep -x swaync >/dev/null; then
+    exec timeout 5 /usr/bin/swaync-client "$@"
+fi
+
+panel() { timeout 2 quickshell -p ~/.config/panels ipc call notifications "$@" 2>/dev/null; }
+
+case " $* " in
+    *" -swb "* | *" --subscribe-waybar "*) # one line per change, for the bell
+        last=
+        while :; do
+            count=$(panel count) || count=0
+            if [[ $count != "$last" ]]; then
+                printf '{"text": "%s", "alt": "", "tooltip": "", "class": ""}\n' "$count" || exit
+                last=$count
+            fi
+            sleep 3
+        done
+        ;;
+    *" -t "* | *" --toggle-panel "*) panel toggle ;;
+    *" -d "* | *" --toggle-dnd "*) panel dnd ;;
+    *" -c "* | *" --count "*) panel count ;;
+esac
+exit 0
