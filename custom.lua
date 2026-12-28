@@ -14,7 +14,7 @@ local function load_domain(name, path)
 end
 
 local function hyprland(domain)
-    load_domain(domain, home .. "/hypr-custom/hyprland/" .. domain .. "/" .. domain .. ".lua")
+    load_domain(domain, home .. "/.config/hypr-custom/hyprland/" .. domain .. "/" .. domain .. ".lua")
 end
 
 hyprland("apps")
