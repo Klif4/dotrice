@@ -1,5 +1,3 @@
-local mainMod = "SUPER"
-
 -- SUPER + N: quick note, saved in the inbox of the Obsidian vault (Note.qml)
 hl.bind(
     mainMod .. " + N",

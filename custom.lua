@@ -2,6 +2,9 @@
 -- Loaded LAST by ~/.config/hypr/hyprland.lua (ML4W), after conf/*, through the link
 -- ~/.config/hypr/custom.lua. After a change: hyprctl reload
 
+-- Main key of all the shortcuts. Not local: every domain and panel uses it.
+mainMod = "SUPER"
+
 local home = os.getenv("HOME")
 
 -- Each domain loads on its own: an error in one does not block the others.

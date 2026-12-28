@@ -1,5 +1,3 @@
-local mainMod = "SUPER"
-
 -- SUPER + U: Claude usage (Usage.qml)
 hl.bind(
     mainMod .. " + U",

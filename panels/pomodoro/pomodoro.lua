@@ -1,5 +1,3 @@
-local mainMod = "SUPER"
-
 -- SUPER + P: Pomodoro timer (Pomodoro.qml)
 hl.bind(
     mainMod .. " + P",

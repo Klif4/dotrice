@@ -1,7 +1,5 @@
 -- Scrolling layout (per workspace) and mouse wheel.
 
-local mainMod = "SUPER"
-
 -- Scrolling is the default layout (overrides the dwindle of conf/windows/*.lua).
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
 -- explicit_column_widths = steps used by SUPER + J / K

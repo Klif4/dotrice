@@ -1,7 +1,5 @@
 -- Windows: maximize, close, and rules (tiled / floating).
 
-local mainMod = "SUPER"
-
 -- SUPER + RETURN: maximize instead of the terminal
 hl.unbind(mainMod .. " + RETURN")
 hl.bind(

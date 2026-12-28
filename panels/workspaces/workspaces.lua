@@ -1,5 +1,3 @@
-local mainMod = "SUPER"
-
 -- SUPER + TAB: workspaces view (Workspaces.qml)
 -- instead of the ML4W view, which opens as a fallback if the panel does not respond.
 -- The layout per screen is read from Hyprland: see place_workspaces() in hyprland/screens/screens.lua.

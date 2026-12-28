@@ -1,5 +1,3 @@
-local mainMod = "SUPER"
-
 -- PRINT SCREEN: select an area right away, copied to the clipboard (no panel, no delay, no file)
 hl.bind(
     "PRINT",

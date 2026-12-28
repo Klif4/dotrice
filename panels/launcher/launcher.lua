@@ -1,5 +1,3 @@
-local mainMod = "SUPER"
-
 -- SUPER + CTRL + ENTER: application launcher (Launcher.qml)
 -- instead of ML4W's rofi menu, which opens as a fallback if the panel does not respond
 hl.unbind(mainMod .. " + CTRL + RETURN")
