@@ -21,5 +21,3 @@ link() {
 }
 
 link custom.lua "$HOME/.config/hypr/custom.lua"
-# Fallback of SUPER + A, still called at this path by the panels
-link hyprland/audio/audio-switch.sh "$HOME/.config/hypr/custom-scripts/audio-switch.sh"
