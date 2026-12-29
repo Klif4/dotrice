@@ -1,4 +1,4 @@
--- Scrolling layout (per workspace) and mouse wheel.
+-- Scrolling layout and mouse wheel.
 
 -- Scrolling is the default layout (overrides the dwindle of conf/windows/*.lua).
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
@@ -19,16 +19,6 @@ local function is_scrolling()
     local ws = current_workspace()
     return ws ~= nil and ws.tiled_layout == "scrolling"
 end
-
--- SUPER + R: switch the active workspace between dwindle and scrolling
--- (back to scrolling everywhere when the config is reloaded)
-hl.bind(mainMod .. " + R", function()
-    local ws = current_workspace()
-    if not ws then return end
-    local layout = is_scrolling() and "dwindle" or "scrolling"
-    hl.workspace_rule({ workspace = ws.special and ws.name or tostring(ws.id), layout = layout })
-    hl.exec_cmd("notify-send -t 1500 -h string:x-canonical-private-synchronous:layout 'Workspace " .. ws.name .. "' 'Layout: " .. layout .. "'")
-end, { description = "Toggle scrolling layout on current workspace" })
 
 -- SUPER + J / K: narrower / wider column in scrolling, togglesplit / swapsplit otherwise
 hl.unbind(mainMod .. " + J")
