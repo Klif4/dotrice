@@ -1,5 +1,5 @@
 -- SUPER + M: system monitor (SystemMonitor.qml)
--- instead of ML4W's maximize, which is also on SUPER + ENTER
+-- instead of ML4W's maximize, which is also on SUPER + SPACE
 hl.unbind(mainMod .. " + M")
 hl.bind(
     mainMod .. " + M",

@@ -24,10 +24,10 @@ hl.bind(
     { description = "Open YouTube" }
 )
 
--- SUPER + SPACE: terminal instead of the statusbar focus (qs ipc call statusbar focus)
-hl.unbind(mainMod .. " + SPACE")
+-- SUPER + RETURN: terminal (same as ML4W, kept here next to the other apps)
+hl.unbind(mainMod .. " + RETURN")
 hl.bind(
-    mainMod .. " + SPACE",
+    mainMod .. " + RETURN",
     hl.dsp.exec_cmd("~/.config/ml4w/settings/terminal.sh"),
     { description = "Open the terminal" }
 )
