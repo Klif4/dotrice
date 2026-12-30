@@ -9,7 +9,7 @@ local home = os.getenv("HOME")
 
 -- Each domain loads on its own: an error in one does not block the others.
 local function load_domain(name, path)
-    local ok, err = pcall(dofile, path)
+    local ok, err = pcall(require, path)
     if not ok then
         print(name .. ": " .. tostring(err))
         hl.exec_cmd("notify-send -u critical 'Hyprland: " .. name .. " not loaded' 'Error in " .. path .. "'")

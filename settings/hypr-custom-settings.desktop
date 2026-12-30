@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hypr Settings
+Comment=Settings of hypr-custom
+Exec=sh -c "exec ~/.config/hypr-custom/settings/open.sh"
+Terminal=false
+Icon=preferences-system
+StartupWMClass=hypr-custom-settings
+Categories=Settings;
+Keywords=appearance;gaps;border;shadow;hyprland;

@@ -8,6 +8,7 @@
 //   Style.qml       look: colors, outline, darkness, fonts, speed
 //   SlidePanel.qml  their window: slide, background, outline, click outside
 //   Backdrop.qml, Label.qml  small pieces
+// vaults/           Obsidian list of the launcher (no panel of its own)
 // workspaces/WorkspaceOsd.qml  workspace number in the center, shown at every change (no ipc)
 // hyprland.lua      loads the .lua of each folder and starts the panels
 

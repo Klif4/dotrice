@@ -6,6 +6,8 @@ My layer on top of Hyprland and the ML4W dotfiles, organised by domain.
 - `hyprland/<domain>/`: how the desktop behaves (shortcuts, rules, scripts)
 - `panels/`: the Quickshell panels, one folder per panel (`.qml`, commands, `.lua` for its shortcut)
 - `panels/shared/`: look and window shared by all the panels
+- `settings/`: the Settings app, "Hypr Settings" in the launcher (a normal window): appearance and panels
+- `settings.json`: what was changed in the app; without it, `settings/defaults.json` applies
 - `install.sh`: creates the links
 
 To add a panel: its folder, then one line in `panels/shell.qml` and one in `panels/hyprland.lua`.

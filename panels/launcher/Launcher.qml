@@ -6,23 +6,39 @@
 // Last opened first (from this launcher), then alphabetical order; when
 // searching, the closest names come first.
 //
-// Keys: type = search, Up/Down/PageUp/PageDown = move, Enter = open,
-//       Esc = clear search, then close
+// Two lists, shown by the icons at the bottom left: applications, Obsidian vaults.
+//
+// Keys: type = search, arrows/PageUp/PageDown = move in the grid, Enter = open,
+//       Tab = other list, Esc = clear search, then close
+//       Vaults: Right/Left = to the sync button of the vault and back
 
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../shared"
+import "../vaults"
 
 Scope {
     id: root
 
-    // Settings
-    readonly property real zoom: 1.4 // size of everything in the panel
-    readonly property int panelWidth: px(720)
-    readonly property int maxRows: 9
-    readonly property int rowHeight: px(54)
+    // Settings. Settings.get: chosen in the Settings app, default values in settings/defaults.json
+    readonly property real zoom: Settings.get("launcherZoom") // size of everything in the panel
+    readonly property int columns: Settings.get("launcherColumns") // applications per line
+    readonly property int rows: Math.min(Settings.get("launcherRows"), // lines visible at once
+        Math.floor(((win.screen?.height ?? 1080) - 2 * px(16) - 2 * Style.gap) / cellSize)) // that fit on the screen
+    readonly property int cellSize: px(82) // square
+    readonly property int panelWidth: 2 * (columns * cellSize + 2 * px(16)) // search | applications
+    readonly property int listHeight: rows * cellSize
     readonly property real listDim: 0.5 // added behind the applications
+
+    readonly property var modes: [
+        { id: "apps", icon: "", title: "APPLICATIONS", hint: "Search…" },
+        { id: "vaults", icon: "md.obsidian.Obsidian", title: "OBSIDIAN VAULTS", hint: "Filter…" }
+    ]
+    property int modeIndex: 0
+    readonly property var mode: modes[modeIndex]
+    readonly property bool onVaults: mode.id === "vaults"
+    property bool vaultsRead: false // since the launcher opened
 
     property bool shown: false
     property string query: ""
@@ -72,16 +88,26 @@ Scope {
         const places = {};
         opened.forEach((id, i) => places[id] = i);
         order = places;
-        search.clear();
-        selected = 0;
+        vaultsRead = false;
+        setMode(0);
         shown = true;
-        list.positionViewAtBeginning();
         search.forceActiveFocus();
     }
     function close() { shown = false; }
+    function setMode(index) {
+        modeIndex = (index + modes.length) % modes.length;
+        search.clear();
+        selected = 0;
+        list.positionViewAtBeginning();
+        vaultList.reset();
+        if (onVaults && !vaultsRead) {
+            vaultsRead = true;
+            vaultList.refresh();
+        }
+    }
     function move(delta) {
         selected = Math.max(0, Math.min(results.length - 1, selected + delta));
-        list.positionViewAtIndex(selected, ListView.Contain);
+        list.positionViewAtIndex(selected, GridView.Contain);
     }
     function launch(app) {
         if (!app)
@@ -123,7 +149,7 @@ Scope {
         middle: true
         implicitWidth: root.panelWidth
         implicitHeight: win.boxHeight + win.topGap // fixed: only the box changes size
-        boxHeight: root.maxRows * root.rowHeight + 2 * root.px(16)
+        boxHeight: root.listHeight + 2 * root.px(16)
 
         Item {
             id: box
@@ -140,7 +166,7 @@ Scope {
                     width: parent.width
                     height: root.px(20)
                     Label {
-                        text: "APPLICATIONS"
+                        text: root.mode.title
                         font.pixelSize: root.px(13)
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.5
@@ -148,7 +174,7 @@ Scope {
                     Label {
                         anchors.right: parent.right
                         font.pixelSize: root.px(13)
-                        text: root.results.length
+                        text: root.onVaults ? vaultList.filtered.length : root.results.length
                     }
                 }
 
@@ -178,11 +204,19 @@ Scope {
                             list.positionViewAtBeginning();
                         }
                         Keys.onPressed: event => {
+                            if (root.onVaults && vaultList.handleKey(event, search)) {
+                                event.accepted = true;
+                                return;
+                            }
                             switch (event.key) {
-                            case Qt.Key_Up: root.move(-1); break;
-                            case Qt.Key_Down: root.move(1); break;
-                            case Qt.Key_PageUp: root.move(-root.maxRows); break;
-                            case Qt.Key_PageDown: root.move(root.maxRows); break;
+                            case Qt.Key_Tab: root.setMode(root.modeIndex + 1); break;
+                            case Qt.Key_Backtab: root.setMode(root.modeIndex - 1); break;
+                            case Qt.Key_Left: root.move(-1); break;
+                            case Qt.Key_Right: root.move(1); break;
+                            case Qt.Key_Up: if (root.selected >= root.columns) root.move(-root.columns); break;
+                            case Qt.Key_Down: root.move(root.columns); break;
+                            case Qt.Key_PageUp: root.move(-root.columns * root.rows); break;
+                            case Qt.Key_PageDown: root.move(root.columns * root.rows); break;
                             case Qt.Key_Return:
                             case Qt.Key_Enter: root.launch(root.results[root.selected]); break;
                             case Qt.Key_Escape: text ? clear() : root.close(); break;
@@ -193,68 +227,152 @@ Scope {
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: search.text === ""
-                            text: "Search…"
+                            text: root.mode.hint
                             font.pixelSize: root.px(16)
                             opacity: 0.5
                         }
                     }
                 }
+
+                Label { // why a vault does not open or sync
+                    width: parent.width
+                    visible: root.onVaults && text !== ""
+                    text: vaultList.problem
+                    color: Style.error
+                    font.pixelSize: root.px(12)
+                    wrapMode: Text.Wrap
+                }
             }
-            // Right: applications
+
+            // Bottom left: which list is shown
+            Row {
+                x: Math.round((parent.width / 2 - width) / 2)
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: root.px(16)
+                spacing: root.px(8)
+                Repeater {
+                    model: root.modes
+                    Rectangle {
+                        id: tab
+                        required property var modelData
+                        required property int index
+                        readonly property bool current: root.modeIndex === index
+                        width: root.px(40); height: root.px(32)
+                        color: current ? Style.selection : "transparent"
+                        Item {
+                            anchors.centerIn: parent
+                            width: root.px(20); height: width
+                            opacity: tab.current ? 1 : tabMouse.containsMouse ? 0.8 : 0.45
+                            Grid { // no icon: 9 white squares
+                                anchors.centerIn: parent
+                                visible: !tab.modelData.icon
+                                columns: 3
+                                spacing: root.px(2)
+                                Repeater {
+                                    model: 9
+                                    Rectangle { width: root.px(4); height: width; color: "white" }
+                                }
+                            }
+                            Image {
+                                anchors.fill: parent
+                                visible: tab.modelData.icon !== ""
+                                sourceSize: Qt.size(96, 96)
+                                source: tab.modelData.icon ? Quickshell.iconPath(tab.modelData.icon) : ""
+                            }
+                        }
+                        MouseArea {
+                            id: tabMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.setMode(tab.index)
+                        }
+                    }
+                }
+            }
+
+            // Right: applications or vaults
             Rectangle {
                 anchors.right: parent.right
                 width: parent.width / 2
                 height: parent.height
                 color: Qt.alpha(Style.surface, root.listDim)
 
-                ListView {
+                GridView {
                     id: list
                     anchors.fill: parent
                     anchors.margins: root.px(16)
-                    visible: count > 0
+                    visible: !root.onVaults && count > 0
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
+                    cellWidth: root.cellSize
+                    cellHeight: root.cellSize
                     model: root.results
 
                     delegate: Rectangle {
-                        id: row
+                        id: tile
                         required property var modelData
                         required property int index
-                        width: list.width
-                        height: root.rowHeight
+                        width: list.cellWidth
+                        height: list.cellHeight
                         color: root.selected === index ? Style.selection : "transparent"
 
                         Image {
                             id: icon
-                            x: root.px(10)
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: root.px(30); height: width
-                            sourceSize: Qt.size(96, 96)
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            y: root.px(14) // icon + one line of text centered in the square
+                            width: root.px(36); height: width
+                            sourceSize: Qt.size(128, 128)
                             asynchronous: true
-                            source: row.modelData ? Quickshell.iconPath(row.modelData.icon, "application-x-executable") : ""
+                            source: tile.modelData ? Quickshell.iconPath(tile.modelData.icon, "application-x-executable") : ""
                         }
                         Label {
-                            anchors.left: icon.right
-                            anchors.leftMargin: root.px(14)
+                            anchors.top: icon.bottom
+                            anchors.topMargin: root.px(4)
+                            anchors.left: parent.left
                             anchors.right: parent.right
-                            anchors.rightMargin: root.px(10)
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: row.modelData ? row.modelData.name : ""
-                            font.pixelSize: root.px(16)
+                            anchors.leftMargin: root.px(5)
+                            anchors.rightMargin: root.px(5)
+                            horizontalAlignment: Text.AlignHCenter
+                            text: tile.modelData ? tile.modelData.name : ""
+                            font.pixelSize: root.px(11)
+                            wrapMode: Text.Wrap
+                            maximumLineCount: 2
                             elide: Text.ElideRight
                         }
                         MouseArea {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onPositionChanged: root.selected = row.index
-                            onClicked: root.launch(row.modelData)
+                            onPositionChanged: root.selected = tile.index
+                            onClicked: root.launch(tile.modelData)
                         }
                     }
                 }
 
+                Image {
+                    id: vaultLogo
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: root.px(20)
+                    width: root.px(56); height: width
+                    visible: root.onVaults
+                    sourceSize: Qt.size(256, 256)
+                    source: Quickshell.iconPath("md.obsidian.Obsidian")
+                }
+                VaultList {
+                    id: vaultList
+                    anchors.fill: parent
+                    anchors.margins: root.px(16)
+                    anchors.topMargin: vaultLogo.y + vaultLogo.height + root.px(16)
+                    visible: root.onVaults
+                    zoom: root.zoom
+                    shown: root.shown && root.onVaults
+                    query: root.onVaults ? root.query : ""
+                    onLaunched: root.close()
+                }
+
                 Label {
-                    visible: root.results.length === 0
+                    visible: !root.onVaults && root.results.length === 0
                     anchors.centerIn: parent
                     opacity: 0.7
                     font.pixelSize: root.px(15)

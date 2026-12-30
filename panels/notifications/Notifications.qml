@@ -283,7 +283,7 @@ Scope {
                     }
                 }
                 transform: Translate { y: -(popup.height + Style.gap) * (1 - popup.slide) }
-                color: Style.surface
+                color: Style.followWallpaper ? Style.surface : "transparent"
                 clip: true
 
                 Backdrop { anchors.fill: parent }

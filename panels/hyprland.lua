@@ -27,6 +27,15 @@ for _, name in ipairs({
     end
 end
 
+-- Gray background of the panels: blurs what is behind them (windows included: xray = false).
+-- ignore_alpha: no blur in the empty parts of their windows.
+hl.layer_rule({
+    match = { namespace = "^(.*-panel|control-center|app-launcher|notification-popups)$" },
+    blur = true,
+    ignore_alpha = 0.05,
+    xray = false,
+})
+
 -- Start "quickshell", not "qs": ml4w-autostart runs "killall qs".
 hl.on("hyprland.start", function()
     hl.exec_cmd("quickshell -p ~/.config/panels")

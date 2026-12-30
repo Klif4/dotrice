@@ -83,7 +83,7 @@ PanelWindow {
         x: win.fromRight ? parent.width * (1 - win.slide) : 0
         y: win.fromRight ? win.topGap : -height + (height + win.topGap) * win.slide
         clip: true
-        color: Style.surface
+        color: Style.followWallpaper ? Style.surface : "transparent" // while the image loads
         Behavior on height {
             enabled: win.animateHeight && win.slide === 1
             NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
