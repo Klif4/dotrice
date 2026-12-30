@@ -9,13 +9,6 @@ hl.bind(
     { description = "Open Claude Code" }
 )
 
--- SUPER + O: Obsidian (flatpak md.obsidian.Obsidian)
-hl.bind(
-    mainMod .. " + O",
-    hl.dsp.exec_cmd("gtk-launch md.obsidian.Obsidian.desktop"),
-    { description = "Open Obsidian" }
-)
-
 -- SUPER + Y: YouTube (Brave PWA)
 -- The actual command lives in ~/.local/share/applications/brave-youtube.desktop
 hl.bind(
@@ -24,10 +17,10 @@ hl.bind(
     { description = "Open YouTube" }
 )
 
--- SUPER + RETURN: terminal (same as ML4W, kept here next to the other apps)
-hl.unbind(mainMod .. " + RETURN")
+-- SUPER + SPACE: terminal instead of the statusbar focus (qs ipc call statusbar focus)
+hl.unbind(mainMod .. " + SPACE")
 hl.bind(
-    mainMod .. " + RETURN",
+    mainMod .. " + SPACE",
     hl.dsp.exec_cmd("~/.config/ml4w/settings/terminal.sh"),
     { description = "Open the terminal" }
 )

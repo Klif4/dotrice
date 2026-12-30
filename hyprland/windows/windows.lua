@@ -1,6 +1,6 @@
 -- Windows: maximize, close, and rules (tiled / floating).
 
--- SUPER + SPACE: maximize instead of the statusbar focus (qs ipc call statusbar focus).
+-- SUPER + RETURN: maximize instead of the terminal.
 -- In scrolling, Hyprland restores the column width but not the view position (the
 -- window ends up on the left): remember where the window was, then slide it back.
 local maximizedFrom = {} -- window address -> { x, workspace } before maximizing
@@ -29,8 +29,8 @@ local function toggle_maximize()
     hl.dispatch(hl.dsp.focus({ window = "address:" .. address }))
 end
 
-hl.unbind(mainMod .. " + SPACE")
-hl.bind(mainMod .. " + SPACE", toggle_maximize, { description = "Toggle Maximize Window" })
+hl.unbind(mainMod .. " + RETURN")
+hl.bind(mainMod .. " + RETURN", toggle_maximize, { description = "Toggle Maximize Window" })
 
 -- SUPER + CTRL + Q: close all windows of the workspace except the focused one
 hl.bind(
@@ -89,3 +89,14 @@ hl.window_rule({
     center = true,
     size   = "480 660",
 })
+
+-- Unused ML4W shortcuts on F, T and G
+hl.unbind(mainMod .. " + F")
+hl.unbind(mainMod .. " + T")
+hl.unbind(mainMod .. " + G")
+hl.unbind(mainMod .. " + ALT + F")   -- instant full-screen screenshot
+hl.unbind(mainMod .. " + SHIFT + T") -- float the whole workspace
+hl.unbind(mainMod .. " + ALT + T")   -- floating + pinned
+hl.unbind(mainMod .. " + CTRL + T")  -- waybar themes
+hl.unbind("CTRL + ALT + T")          -- ML4W themes
+hl.unbind(mainMod .. " + ALT + G")   -- game mode
