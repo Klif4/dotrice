@@ -25,6 +25,7 @@ hyprland("windows")
 hyprland("scrolling")
 hyprland("audio")
 hyprland("input")
+hyprland("keyboard-lights")
 hyprland("appearance")
 hyprland("screens")
 
