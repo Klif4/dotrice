@@ -3,8 +3,6 @@
 -- Active window easier to spot, without overdoing it
 -- (overrides conf/windows/transparent.lua: 1 px white→dark border, which
 -- blended into the inactive border on the lower half).
--- The colors come from colors.lua (matugen): they follow the wallpaper.
-local function with_alpha(c, a) return (c:gsub("%x%x%)$", a .. ")")) end
 
 hl.config({
     general = {
@@ -16,9 +14,9 @@ hl.config({
         -- @config Appearance: Border colors
         col = {
             -- light gradient all the way around: the frame stays readable everywhere
-            active_border   = { colors = { primary, tertiary }, angle = 45 },
+            active_border   = { colors = { "rgba(c0c6d5ff)", "rgba(bdc7dcff)" }, angle = 45 },
             -- inactive border almost invisible
-            inactive_border = with_alpha(outline_variant, "55"),
+            inactive_border = "rgba(47464855)",
         },
     },
     decoration = {

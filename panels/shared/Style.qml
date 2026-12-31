@@ -36,29 +36,15 @@ Singleton {
         return m ? Quickshell.screens.find(x => x.name === m.name) ?? null : null;
     }
 
-    // Colors of the current theme
-    readonly property color surface: colors.surface
-    readonly property color primary: colors.primary
-    readonly property color on_primary: colors.on_primary
-    readonly property color on_surface: colors.on_surface
-    readonly property color error: colors.error
+    // @config Panel style: Colors
+    readonly property color surface: "#131315"
+    readonly property color primary: "#c0c6d5"
+    readonly property color on_primary: "#2a313c"
+    readonly property color on_surface: "#e4e2e3"
+    readonly property color error: "#ffb4ab"
     readonly property color selection: Qt.alpha(primary, highlight)
     readonly property color field: Qt.alpha(surface, fieldDim)
     readonly property color outline: Qt.alpha(primary, outlineOpacity)
-
-    FileView {
-        path: Quickshell.env("HOME") + "/.config/ml4w/colors/colors.json"
-        watchChanges: true
-        onFileChanged: reload()
-        JsonAdapter {
-            id: colors
-            property string surface: "#131315"
-            property string primary: "#c0c6d5"
-            property string on_primary: "#2a313c"
-            property string on_surface: "#e4e2e3"
-            property string error: "#ffb4ab"
-        }
-    }
 
     // Background: ML4W's blurred wallpaper, or a translucent gray. Hyprland blurs what is
     // behind the gray: see the layer rule in ../hyprland.lua
