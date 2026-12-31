@@ -51,7 +51,7 @@ Singleton {
     // @config Panel style: Follow the wallpaper
     readonly property bool followWallpaper: false
     readonly property color gray: Qt.hsla(0, 0, surface.hslLightness + (surface.hslLightness < 0.5 ? 0.06 : 0), 1)
-    readonly property string wallpaper: Quickshell.env("HOME") + "/.local/state/hypr-custom/wallpaper/blurred.png"
+    readonly property string wallpaper: Quickshell.env("HOME") + "/.local/state/dotrice/wallpaper/blurred.png"
     readonly property string wallpaperSource: "file://" + wallpaper + "?" + wallpaperVersion
     property int wallpaperVersion: 0
     FileView {

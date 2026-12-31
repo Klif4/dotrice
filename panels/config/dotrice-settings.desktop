@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Hypr Settings
-Comment=Open the config of hypr-custom at the right line
+Comment=Open the config of dotrice at the right line
 Exec=sh -c "exec quickshell -p ~/.config/panels ipc call config open"
 Terminal=false
 Icon=preferences-system

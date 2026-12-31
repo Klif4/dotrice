@@ -7,7 +7,7 @@
 // "zoom" goes from 0 (level 1) to 1 (level 2): sizes and places all follow it.
 //
 // Nothing about the screens is written here. Hyprland says where each workspace
-// is; for those not created yet, its rules do (place_workspaces in custom.lua).
+// is; for those not created yet, its rules do (place_workspaces in hyprland/screens/screens.lua).
 //
 // Keys:  arrows = move (from one screen to the other too), Enter = go there,
 //        1 to 9 = go to this workspace directly, Esc = close,

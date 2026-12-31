@@ -1,5 +1,5 @@
 -- Hyprland side of the panels: loads the shortcuts and rules of each one, and starts them.
--- Loaded by ../custom.lua. After a change here: hyprctl reload
+-- Loaded by ../hyprland.lua. After a change here: hyprctl reload
 
 local root = os.getenv("HOME") .. "/.config/panels/"
 

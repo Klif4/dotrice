@@ -2,7 +2,7 @@
 -- The panels are started in panels/hyprland.lua, the keyboard lights in their own folder.
 -- Bluetooth (blueman) starts by itself: /etc/xdg/autostart.
 
-local here = os.getenv("HOME") .. "/.config/hypr-custom/"
+local here = os.getenv("HOME") .. "/.config/dotrice/"
 
 -- @config System: Programs started at login
 hl.on("hyprland.start", function()

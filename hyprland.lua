@@ -1,6 +1,6 @@
 -- My Hyprland config: entry point.
--- Loaded LAST by ~/.config/hypr/hyprland.lua (ML4W), after conf/*, through the link
--- ~/.config/hypr/custom.lua. After a change: hyprctl reload
+-- Read by Hyprland through the link ~/.config/hypr/hyprland.lua.
+-- After a change: hyprctl reload
 
 -- @config Shortcuts: Main key
 -- Main key of all the shortcuts. Not local: every domain and panel uses it.
@@ -18,7 +18,7 @@ local function load_domain(name, path)
 end
 
 local function hyprland(domain)
-    load_domain(domain, home .. "/.config/hypr-custom/hyprland/" .. domain .. "/" .. domain .. ".lua")
+    load_domain(domain, home .. "/.config/dotrice/hyprland/" .. domain .. "/" .. domain .. ".lua")
 end
 
 -- @config System: Loaded domains

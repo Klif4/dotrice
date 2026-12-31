@@ -28,7 +28,7 @@ Scope {
     property string error: ""
 
     // Written by wall.sh
-    readonly property string stateFolder: Quickshell.env("HOME") + "/.local/state/hypr-custom/wallpaper"
+    readonly property string stateFolder: Quickshell.env("HOME") + "/.local/state/dotrice/wallpaper"
     property var images: []  // full paths
     property var effects: []
     readonly property string current: currentFile.text().trim()

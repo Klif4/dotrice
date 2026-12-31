@@ -25,7 +25,7 @@ Scope {
     // Groups in this order; the others come next
     readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Lock screen", "Terminal", "Panel style", "Panels", "Shortcuts", "System"]
 
-    readonly property string folder: Quickshell.env("HOME") + "/.config/hypr-custom/"
+    readonly property string folder: Quickshell.env("HOME") + "/.config/dotrice/"
 
     property bool shown: false
     property var entries: [] // {group, title, file, line, search}

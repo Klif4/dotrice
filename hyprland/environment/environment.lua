@@ -31,7 +31,7 @@ hl.config({ xwayland = { force_zero_scaling = true } })
 
 -- Quickshell: no pop-up when the panels reload, and the icon theme of the GTK apps
 hl.env("QS_NO_RELOAD_POPUP", "1")
-local settings = io.open(os.getenv("HOME") .. "/.config/hypr-custom/gtk/settings-3.ini")
+local settings = io.open(os.getenv("HOME") .. "/.config/dotrice/gtk/settings-3.ini")
 if settings then
     local theme = settings:read("*a"):match("gtk%-icon%-theme%-name%s*=%s*([^\n]+)")
     settings:close()
