@@ -1,9 +1,8 @@
 -- SUPER + CTRL + K: list of all the shortcuts (Shortcuts.qml)
--- instead of ML4W's rofi menu, which opens as a fallback if the panel does not respond
 -- @config Shortcuts: Shortcuts list
 hl.bind(
     mainMod .. " + CTRL + K",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call shortcuts toggle || ~/.config/hypr/scripts/keybindings.sh"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call shortcuts toggle"),
     { description = "Show all shortcuts" }
 )
 

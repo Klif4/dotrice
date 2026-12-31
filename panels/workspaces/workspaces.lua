@@ -1,13 +1,11 @@
 -- SUPER + TAB: windows of the current workspace, TAB again with SUPER still held: all the
 -- workspaces (Workspaces.qml). Once SUPER is released, SUPER + TAB closes the view.
--- The ML4W view opens as a fallback if the panel does not respond.
 -- The layout per screen is read from Hyprland: see place_workspaces() in hyprland/screens/screens.lua.
 -- @config Shortcuts: Workspaces view
 local panel = "quickshell -p ~/.config/panels ipc call workspaces "
-local fallback = " || qs -p ~/.config/quickshell/overview ipc call overview toggle"
 local again = false -- TAB already pressed since SUPER is down
 hl.bind(mainMod .. " + Tab", function()
-    hl.dispatch(hl.dsp.exec_cmd(panel .. (again and "next" or "toggle") .. fallback))
+    hl.dispatch(hl.dsp.exec_cmd(panel .. (again and "next" or "toggle")))
     again = true
 end, { description = "Workspace view, again: all the workspaces" })
 
