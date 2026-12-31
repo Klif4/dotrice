@@ -8,7 +8,6 @@ hl.bind(
 
 -- SUPER + PRINT SCREEN: screenshot panel (Screenshot.qml)
 -- instead of ML4W's rofi menu, which opens as a fallback if the panel does not respond
-hl.unbind(mainMod .. " + PRINT")
 hl.bind(
     mainMod .. " + PRINT",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call screenshot toggle || ~/.config/hypr/scripts/screenshot.sh"),

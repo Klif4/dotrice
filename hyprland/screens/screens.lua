@@ -1,4 +1,4 @@
--- Screens: external screens, workspaces per screen, laptop lid.
+-- Screens: external screens, workspaces per screen, laptop lid, brightness.
 
 -- EXTERNAL SCREENS (HP dock) -----------------------------------------------
 -- Port names change at every connection (DP-8, DP-9, DP-12...) and the two
@@ -77,3 +77,8 @@ hl.on("monitor.added", apply_lid)
 hl.on("monitor.layout_changed", apply_lid)
 _G.apply_lid = apply_lid
 apply_lid()
+
+-- @config Screens: Brightness keys
+-- -e4: finer steps when dark, -n2: never fully off
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true, description = "Increase brightness" })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true, description = "Decrease brightness" })

@@ -1,9 +1,8 @@
 -- Shortcuts that open applications.
 
 -- @config Shortcuts: Applications
--- SUPER + C: Claude Code instead of the calculator.
+-- SUPER + C: Claude Code.
 -- The actual command lives in ~/.local/share/applications/claude-code.desktop
-hl.unbind(mainMod .. " + C")
 hl.bind(
     mainMod .. " + C",
     hl.dsp.exec_cmd("gtk-launch claude-code.desktop"),
@@ -18,10 +17,23 @@ hl.bind(
     { description = "Open YouTube" }
 )
 
--- SUPER + SPACE: terminal instead of the statusbar focus (qs ipc call statusbar focus)
-hl.unbind(mainMod .. " + SPACE")
+-- SUPER + SPACE: terminal
 hl.bind(
     mainMod .. " + SPACE",
     hl.dsp.exec_cmd("~/.config/ml4w/settings/terminal.sh"),
     { description = "Open the terminal" }
+)
+
+-- SUPER + B: browser
+hl.bind(
+    mainMod .. " + B",
+    hl.dsp.exec_cmd("brave-browser"),
+    { description = "Open the browser" }
+)
+
+-- SUPER + E: file manager
+hl.bind(
+    mainMod .. " + E",
+    hl.dsp.exec_cmd("nautilus --new-window"),
+    { description = "Open the filemanager" }
 )

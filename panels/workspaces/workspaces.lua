@@ -6,7 +6,6 @@
 local panel = "quickshell -p ~/.config/panels ipc call workspaces "
 local fallback = " || qs -p ~/.config/quickshell/overview ipc call overview toggle"
 local again = false -- TAB already pressed since SUPER is down
-hl.unbind(mainMod .. " + Tab")
 hl.bind(mainMod .. " + Tab", function()
     hl.dispatch(hl.dsp.exec_cmd(panel .. (again and "next" or "toggle") .. fallback))
     again = true

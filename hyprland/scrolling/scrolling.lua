@@ -33,8 +33,6 @@ end
 
 -- @config Shortcuts: Columns
 -- SUPER + J / K: narrower / wider column in scrolling, togglesplit / swapsplit otherwise
-hl.unbind(mainMod .. " + J")
-hl.unbind(mainMod .. " + K")
 hl.bind(mainMod .. " + J", function()
     hl.dispatch(hl.dsp.layout(is_scrolling() and "colresize -conf" or "togglesplit"))
 end, { description = "Toggle split / narrower column (scrolling)" })
@@ -68,8 +66,7 @@ hl.bind(mainMod .. " + mouse_left", wheel_column("l"), { description = "Previous
 hl.bind(mainMod .. " + mouse_right", wheel_column("r"), { description = "Next column (scrolling)" })
 
 -- @config Shortcuts: Wheel between workspaces
--- SUPER + vertical wheel: same as conf/keybindings/default.lua, but with its own
--- 300 ms limit, since scroll_event_delay is now 0
+-- SUPER + vertical wheel, with its own 300 ms limit, since scroll_event_delay is now 0
 local wsWheelLocked = false
 local function wheel_workspace(target)
     return function()
@@ -79,7 +76,5 @@ local function wheel_workspace(target)
         hl.dispatch(hl.dsp.focus({ workspace = target }))
     end
 end
-hl.unbind(mainMod .. " + mouse_down")
-hl.unbind(mainMod .. " + mouse_up")
 hl.bind(mainMod .. " + mouse_down", wheel_workspace("e+1"), { description = "Switch to next workspace" })
 hl.bind(mainMod .. " + mouse_up",   wheel_workspace("e-1"), { description = "Switch to previous workspace" })

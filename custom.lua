@@ -23,6 +23,7 @@ end
 
 -- @config System: Loaded domains
 hyprland("apps")
+hyprland("workspaces")
 hyprland("windows")
 hyprland("scrolling")
 hyprland("audio")
@@ -30,6 +31,7 @@ hyprland("input")
 hyprland("keyboard-lights")
 hyprland("appearance")
 hyprland("screens")
+hyprland("session")
 
 -- Quickshell panels: their shortcuts, layer rules and startup
 load_domain("panels", home .. "/.config/panels/hyprland.lua")

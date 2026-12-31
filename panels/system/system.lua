@@ -1,7 +1,5 @@
 -- SUPER + M: system monitor (SystemMonitor.qml)
--- instead of ML4W's maximize, which is also on SUPER + ENTER
 -- @config Shortcuts: System monitor
-hl.unbind(mainMod .. " + M")
 hl.bind(
     mainMod .. " + M",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call system toggle"),

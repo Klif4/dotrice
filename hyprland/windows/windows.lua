@@ -1,7 +1,7 @@
 -- Windows: maximize, close, and rules (tiled / floating).
 
 -- @config Windows: Maximize
--- SUPER + RETURN: maximize instead of the terminal.
+-- SUPER + RETURN: maximize.
 -- In scrolling, Hyprland restores the column width but not the view position (the
 -- window ends up on the left): remember where the window was, then slide it back.
 local maximizedFrom = {} -- window address -> { x, workspace } before maximizing
@@ -46,8 +46,47 @@ local function toggle_maximize()
     hl.config({ cursor = { no_warps = noWarps } })
 end
 
-hl.unbind(mainMod .. " + RETURN")
 hl.bind(mainMod .. " + RETURN", toggle_maximize, { description = "Toggle Maximize Window" })
+
+-- @config Shortcuts: Windows, focus / move / resize
+for _, d in ipairs({
+    { key = "left",  swap = "l", x = -100, y = 0,    resize = "Reduce window width" },
+    { key = "right", swap = "r", x = 100,  y = 0,    resize = "Increase window width" },
+    { key = "up",    swap = "u", x = 0,    y = -100, resize = "Reduce window height" },
+    { key = "down",  swap = "d", x = 0,    y = 100,  resize = "Increase window height" },
+}) do
+    -- SUPER + arrow: move the focus
+    hl.bind(mainMod .. " + " .. d.key, hl.dsp.focus({ direction = d.key }), { description = "Move focus " .. d.key })
+
+    -- SUPER + ALT + arrow: swap with the next window
+    hl.bind(
+        mainMod .. " + ALT + " .. d.key,
+        hl.dsp.window.swap({ direction = d.swap }),
+        { description = "Swap tiled window " .. d.key }
+    )
+
+    -- SUPER + SHIFT + arrow: resize, repeats while held
+    hl.bind(
+        mainMod .. " + SHIFT + " .. d.key,
+        hl.dsp.window.resize({ x = d.x, y = d.y, relative = true }),
+        { repeating = true, description = d.resize }
+    )
+end
+
+-- SUPER + left / right click: move / resize with the mouse
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Move window with the mouse" })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window with the mouse" })
+
+-- @config Shortcuts: Close a window
+-- SUPER + Q: close the window
+hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close active window" })
+
+-- SUPER + SHIFT + Q: stop the whole app (every window of the same process)
+hl.bind(mainMod .. " + SHIFT + Q", function()
+    local win = hl.get_active_window()
+    -- never 0, 1 or -1: "kill -1" would stop the whole session
+    if win and win.pid and win.pid > 1 then hl.exec_cmd("kill " .. math.floor(win.pid)) end
+end, { description = "Quit active window and all open instances" })
 
 -- @config Shortcuts: Close the windows of a workspace
 -- SUPER + CTRL + Q: close all windows of the workspace except the focused one
@@ -109,15 +148,3 @@ hl.window_rule({
     center = true,
     size   = "480 660",
 })
-
--- @config Shortcuts: Disabled ML4W shortcuts
--- Unused ML4W shortcuts on F, T and G
-hl.unbind(mainMod .. " + F")
-hl.unbind(mainMod .. " + T")
-hl.unbind(mainMod .. " + G")
-hl.unbind(mainMod .. " + ALT + F")   -- instant full-screen screenshot
-hl.unbind(mainMod .. " + SHIFT + T") -- float the whole workspace
-hl.unbind(mainMod .. " + ALT + T")   -- floating + pinned
-hl.unbind(mainMod .. " + CTRL + T")  -- waybar themes
-hl.unbind("CTRL + ALT + T")          -- ML4W themes
-hl.unbind(mainMod .. " + ALT + G")   -- game mode
