@@ -27,6 +27,8 @@ Scope {
     property int col: 0   // position in the buttons or in an option
     property string error: ""
 
+    // Written by wall.sh
+    readonly property string stateFolder: Quickshell.env("HOME") + "/.local/state/hypr-custom/wallpaper"
     property var images: []  // full paths
     property var effects: []
     readonly property string current: currentFile.text().trim()
@@ -42,11 +44,11 @@ Scope {
     ]
 
     // Advanced options. Folder and transition are saved; the others only apply
-    // while the options are shown, as in the ML4W window
+    // while the options are shown
     property bool advanced: false
     property string screenName: "All"
     property string position: "center"
-    property bool updateTheme: true
+    property bool lockScreen: true // also change the pictures of the lock screen
     readonly property var options: !advanced || page !== "images" ? [] : [
         { id: "folder", title: "Folder", values: [], current: "" },
         { id: "transition", title: "Transition", current: transitionFile.text().trim() || "simple",
@@ -55,19 +57,19 @@ Scope {
           values: ["All", ...Quickshell.screens.map(x => x.name)] },
         { id: "position", title: "Position", current: position,
           values: ["center", "top-left", "top", "top-right", "left", "right", "bottom-left", "bottom", "bottom-right"] },
-        { id: "theme", title: "Update theme", current: updateTheme ? "On" : "Off", values: ["On", "Off"] }
+        { id: "lock", title: "Lock screen", current: lockScreen ? "On" : "Off", values: ["On", "Off"] }
     ]
     function setAdvanced(on) {
         advanced = on;
         screenName = "All";
         position = "center";
-        updateTheme = true;
+        lockScreen = true;
     }
     function applyOptions() {
         if (!advanced)
             return [];
         return [...(screenName === "All" ? [] : ["--monitor", screenName]),
-            "--crop-gravity", position, ...(updateTheme ? [] : ["--skip-theming"])];
+            "--crop-gravity", position, ...(lockScreen ? [] : ["--keep-lock-screen"])];
     }
     function enterZone(z) {
         zone = z;
@@ -78,7 +80,7 @@ Scope {
         else if (option.id === "transition") save(["transition", value]);
         else if (option.id === "screen") screenName = value;
         else if (option.id === "position") position = value;
-        else updateTheme = value === "On";
+        else lockScreen = value === "On";
     }
     function save(args) {
         if (saver.running)
@@ -98,6 +100,8 @@ Scope {
         effectLister.running = true;
         currentFile.reload();
         effectFile.reload();
+        folderFile.reload();
+        transitionFile.reload();
         setAdvanced(false);
         go("images");
         shown = true;
@@ -188,28 +192,28 @@ Scope {
     }
     FileView {
         id: folderFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/settings/wallpaper-folder"
+        path: root.stateFolder + "/folder"
         watchChanges: true
         onFileChanged: reload()
         printErrors: false
     }
     FileView {
         id: transitionFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/settings/wallpaper-transition-effect"
+        path: root.stateFolder + "/transition"
         watchChanges: true
         onFileChanged: reload()
         printErrors: false
     }
     FileView {
         id: currentFile
-        path: Quickshell.env("HOME") + "/.cache/ml4w/hyprland-dotfiles/current_wallpaper"
+        path: root.stateFolder + "/current"
         watchChanges: true
         onFileChanged: reload()
         printErrors: false
     }
     FileView {
         id: effectFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/settings/wallpaper-effect"
+        path: root.stateFolder + "/effect"
         watchChanges: true
         onFileChanged: reload()
         printErrors: false

@@ -46,12 +46,12 @@ Singleton {
     readonly property color field: Qt.alpha(surface, fieldDim)
     readonly property color outline: Qt.alpha(primary, outlineOpacity)
 
-    // Background: ML4W's blurred wallpaper, or a translucent gray. Hyprland blurs what is
+    // Background: the blurred wallpaper (../wallpapers/wall.sh), or a translucent gray. Hyprland blurs what is
     // behind the gray: see the layer rule in ../hyprland.lua
     // @config Panel style: Follow the wallpaper
     readonly property bool followWallpaper: false
     readonly property color gray: Qt.hsla(0, 0, surface.hslLightness + (surface.hslLightness < 0.5 ? 0.06 : 0), 1)
-    readonly property string wallpaper: Quickshell.env("HOME") + "/.cache/ml4w/hyprland-dotfiles/blurred_wallpaper.png"
+    readonly property string wallpaper: Quickshell.env("HOME") + "/.local/state/hypr-custom/wallpaper/blurred.png"
     readonly property string wallpaperSource: "file://" + wallpaper + "?" + wallpaperVersion
     property int wallpaperVersion: 0
     FileView {

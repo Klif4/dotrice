@@ -130,7 +130,7 @@ hl.bind(
 
 -- @config Windows: Tiled instead of floating
 -- Settings windows always tiled
--- dotfiles-floating = ML4W terminals: updates, Wi-Fi (ml4w-network), system info.
+-- dotfiles-floating = ML4W terminals: Wi-Fi (ml4w-network), system info.
 local tiledApps = {
     [[org\.pulseaudio\.pavucontrol]],        -- sound
     [[blueman-manager]],                     -- Bluetooth

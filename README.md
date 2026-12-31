@@ -12,6 +12,9 @@ My layer on top of Hyprland and the ML4W dotfiles, organised by domain.
 - `panels/config/`: the config menu, "Hypr Settings" in the launcher: opens a setting in nvim, at the right line
 - `install.sh`: creates the links
 
+Not in the repo: the wallpapers (`~/Pictures/Wallpapers`), and the choices made in the wallpaper panel
+with the pictures of the lock screen (`~/.local/state/hypr-custom/wallpaper`).
+
 To add a setting to the config menu: a comment just above its lines, `-- @config Group: Title`
 (`//` in QML, `#` in Python, shell, `.conf` and `.ini`, `/* */` in CSS). The groups are ordered in `panels/config/Config.qml`.
 
