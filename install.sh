@@ -29,3 +29,9 @@ link panels/config/hypr-custom-settings.desktop "$HOME/.local/share/applications
 # Kitty: ML4W links the whole folder to its own, make it a real one first
 [ -L "$HOME/.config/kitty" ] && rm "$HOME/.config/kitty"
 link kitty/kitty.conf "$HOME/.config/kitty/kitty.conf"
+# GTK apps: same thing. Nautilus keeps its bookmarks in the gtk-3.0 folder, they are not in the repo.
+for v in 3 4; do
+    [ -L "$HOME/.config/gtk-$v.0" ] && rm "$HOME/.config/gtk-$v.0"
+    link gtk/gtk.css "$HOME/.config/gtk-$v.0/gtk.css"
+    link "gtk/settings-$v.ini" "$HOME/.config/gtk-$v.0/settings.ini"
+done

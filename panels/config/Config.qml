@@ -3,8 +3,8 @@
 //   quickshell -p ~/.config/panels ipc call config toggle
 //
 // The list is read from the files each time it opens. To add a setting, write a
-// comment just above its lines, in any .lua, .qml, .py, .sh or .conf file of hypr-custom:
-// two dashes, two slashes or a #, then "@config Group: Title".
+// comment just above its lines, in any .lua, .qml, .py, .sh, .conf, .ini or .css file:
+// two dashes, two slashes, a # or a CSS comment, then "@config Group: Title".
 //
 // Keys: type = search, Up/Down/PageUp/PageDown = move, Enter = edit,
 //       Esc = clear search, then close
@@ -58,7 +58,7 @@ Scope {
     function parse(text) {
         const found = [];
         for (const line of text.split("\n")) {
-            const m = line.match(/^\.\/(.+?):(\d+):.*?@config ([^:]+): (.+)$/);
+            const m = line.match(/^\.\/(.+?):(\d+):.*?@config ([^:]+): (.+?)( \*\/)?$/);
             if (m)
                 found.push({ group: m[3].trim(), title: m[4].trim(), file: m[1], line: Number(m[2]) + 1,
                     search: plain([m[3], m[4], m[1]].join(" ")) });
@@ -110,7 +110,8 @@ Scope {
         id: finder
         workingDirectory: root.folder
         command: ["grep", "-rnE", "--include=*.lua", "--include=*.qml", "--include=*.py", "--include=*.sh", "--include=*.conf",
-            "^\\s*(--|//|#) @config [^:]+: .+", "."]
+            "--include=*.ini", "--include=*.css",
+            "^\\s*(--|//|#|/\\*) @config [^:]+: .+", "."]
         stdout: StdioCollector {
             onStreamFinished: {
                 root.entries = root.parse(text);
