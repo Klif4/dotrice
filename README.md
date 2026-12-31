@@ -12,7 +12,7 @@ My Hyprland desktop, organised by domain.
 - `panels/config/`: the config menu, "Hypr Settings" in the launcher: opens a setting in nvim, at the right line
 - `install.sh`: creates the links
 
-Not in the repo: the wallpapers (`~/Pictures/Wallpapers`), and the choices made in the wallpaper panel
+Not in the repo: my wallpapers (`~/Pictures/Wallpapers`), except the first one (`wallpapers/`), and the choices made in the wallpaper panel
 with the pictures of the lock screen (`~/.local/state/dotrice/wallpaper`).
 
 To add a setting to the config menu: a comment just above its lines, `-- @config Group: Title`
@@ -30,17 +30,18 @@ git clone https://github.com/Klif4/dotrice.git ~/.config/dotrice
 ~/.config/dotrice/install.sh
 ```
 
-It installs the programs (from Fedora and two COPR repositories), the fonts and the icons, creates
-`~/Pictures/Wallpapers`, then the links to this repo. It can be run again; `install.sh links` only makes the links.
+It installs the programs (from Fedora and two COPR repositories), the fonts and the icons, puts a first
+wallpaper in `~/Pictures/Wallpapers`, then makes the links to this repo. It can be run again; `install.sh links` only makes the links.
 
-Then:
-
-1. Put images in `~/Pictures/Wallpapers`
-2. Log out, choose "Hyprland (uwsm-managed)" on the login screen
-3. `SUPER + W` to choose the wallpaper
+Then log out and choose "Hyprland (uwsm-managed)" on the login screen. `SUPER + W` changes the wallpaper:
+put your images in `~/Pictures/Wallpapers`.
 
 The repo has to be in `~/.config/dotrice`: the scripts use this path.
 
 To adapt to the computer: the laptop screen in `hyprland/screens/screens.lua`, the keyboard layout in
 `hyprland/input/input.lua`. The keyboard lights are for a Logitech G915 with Solaar, the notes and vaults for
 Obsidian in `~/Work/Obsidian`, the usage panel for Claude Code: none of them is installed here.
+
+## Credits
+
+Wallpaper `wallpapers/samurai-mask.jpg`: "Weathered samurai mask with red and black design", from Vecteezy (no. 52273773).

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs everything on a new Fedora. Can be run again: what is already there is kept.
-#   install.sh        -> programs, fonts, icons, folders, links
+#   install.sh        -> programs, fonts, icons, wallpaper, links
 #   install.sh links  -> only the links
 #
 # Links: from the places Hyprland and the panels read to this folder.
@@ -76,6 +76,21 @@ install_fonts_and_icons() {
     fi
 }
 
+# ----------------------------------------------------------- Wallpaper
+
+# The images shown by the wallpaper panel, with a first one, shown at the first login
+install_wallpaper() {
+    echo ":: Wallpaper"
+    local folder="$HOME/Pictures/Wallpapers" state="$HOME/.local/state/dotrice/wallpaper"
+    mkdir -p "$folder" "$state"
+    if [ -s "$state/current" ]; then
+        echo "ok      $(cat "$state/current")"
+    else
+        cp -n "$root/wallpapers/samurai-mask.jpg" "$folder/"
+        echo "$folder/samurai-mask.jpg" >"$state/current"
+    fi
+}
+
 # --------------------------------------------------------------- Links
 
 link() {
@@ -121,11 +136,11 @@ case "${1:-all}" in
     all)
         install_programs
         install_fonts_and_icons
-        mkdir -p "$HOME/Pictures/Wallpapers" # the images shown by the wallpaper panel
+        install_wallpaper
         create_links
         echo
-        echo "Done. Put images in ~/Pictures/Wallpapers, log out, choose \"Hyprland (uwsm-managed)\","
-        echo "then SUPER + W to choose the wallpaper."
+        echo "Done. Log out and choose \"Hyprland (uwsm-managed)\" on the login screen."
+        echo "SUPER + W changes the wallpaper: the images are in ~/Pictures/Wallpapers."
         ;;
     links) create_links ;;
     *) echo "usage: install.sh [links]" >&2; exit 2 ;;

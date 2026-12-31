@@ -99,7 +99,10 @@ case "${1:-}" in
         for _ in {1..50}; do awww query &>/dev/null && break; sleep 0.2; done
         sleep 3 # the screens of the dock come a bit later
         awww query | sed -nE 's/^[^:]*: ([^:]+): .*displaying: color.*/\1/p' | while read -r screen; do
-            apply "$(cat "$state/current")" --monitor "$screen" --keep-lock-screen
+            options=(--monitor "$screen")
+            # The lock screen has its pictures, except at the very first login
+            [[ -s $state/blurred.png && -s $state/square.png ]] && options+=(--keep-lock-screen)
+            apply "$(cat "$state/current")" "${options[@]}"
         done
         ;;
     effect)
