@@ -66,9 +66,9 @@ Scope {
             playPause();
             return;
         }
-        if (name === "updates") { // opens the ML4W update terminal
+        if (name === "updates") { // opens a terminal
             close();
-            Quickshell.execDetached(["bash", "-c", updateScript]);
+            Quickshell.execDetached(["kitty", "--class", "system-updates", "--title", "Updates", updateScript, "install"]);
             return;
         }
         if (name === "notifications") { // has its own panel
@@ -418,15 +418,14 @@ Scope {
 
     // ---------------------------------------------------------- Night light
 
-    // Same script as SUPER + SHIFT + H: hyprsunset running = on
-    readonly property string nightScript: Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-toggle-hyprsunset"
+    // hyprsunset running = on. Its settings are in hyprsunset.conf
     property bool nightOn: false
 
     function toggleNight() {
         if (nightDelay.running)
             return;
         nightOn = !nightOn; // shown at once, then checked
-        Quickshell.execDetached([nightScript]);
+        Quickshell.execDetached(["bash", "-c", "pkill -x hyprsunset || exec hyprsunset"]);
         nightDelay.start();
     }
     Process {
@@ -439,19 +438,19 @@ Scope {
 
     // ------------------------------------------------------------- Updates
 
-    // Same scripts as the ML4W status bar
-    readonly property string updateScript: Quickshell.env("HOME") + "/.config/ml4w/settings/installupdates.sh"
+    readonly property string updateScript: Quickshell.shellPath("control-center/updates.sh")
     property int updateCount: -1 // -1 = not known yet
 
     Process {
         id: updateCheck
-        command: [Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-check-system-updates"]
+        command: [root.updateScript, "count"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
-                // Nothing is printed when there is no update
-                try { root.updateCount = text.trim() ? parseInt(JSON.parse(text).text) || 0 : 0; }
-                catch (e) { root.updateCount = 0; }
+                // Nothing is printed when the check failed (offline...)
+                const count = parseInt(text);
+                if (!isNaN(count))
+                    root.updateCount = count;
             }
         }
     }
@@ -488,14 +487,12 @@ Scope {
 
     // ---------------------------------------------------------------- Power
 
-    // Same script as the ML4W power menu (SUPER + CTRL + P)
-    readonly property string powerScript: Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-power"
     readonly property var powerActions: [
-        { id: "lock",     text: "Lock",      option: "-l", confirm: false },
-        { id: "sleep",    text: "Sleep",     option: "-s", confirm: false },
-        { id: "logout",   text: "Log out",   option: "-e", confirm: true },
-        { id: "restart",  text: "Restart",   option: "-r", confirm: true },
-        { id: "shutdown", text: "Shut down", option: "-p", confirm: true }
+        { id: "lock",     text: "Lock",      confirm: false },
+        { id: "sleep",    text: "Sleep",     confirm: false },
+        { id: "logout",   text: "Log out",   confirm: true },
+        { id: "restart",  text: "Restart",   confirm: true },
+        { id: "shutdown", text: "Shut down", confirm: true }
     ]
     property string armed: "" // action waiting for its confirmation
 
@@ -512,7 +509,7 @@ Scope {
             return;
         }
         close();
-        powerRun.command = [powerScript, action.option];
+        powerRun.command = [Quickshell.shellPath("control-center/power.sh"), action.id];
         powerRun.start();
     }
     Timer { id: disarm; interval: 4000; onTriggered: root.armed = "" }

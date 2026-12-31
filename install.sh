@@ -38,6 +38,8 @@ done
 # Lock screen, and what happens after some inactivity
 link hyprland/session/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
 link hyprland/session/hypridle.conf "$HOME/.config/hypr/hypridle.conf"
+# Night light
+link panels/control-center/hyprsunset.conf "$HOME/.config/hypr/hyprsunset.conf"
 # Qt apps (VLC...)
 [ -L "$HOME/.config/qt6ct" ] && rm "$HOME/.config/qt6ct"
 link qt/qt6ct.conf "$HOME/.config/qt6ct/qt6ct.conf"
