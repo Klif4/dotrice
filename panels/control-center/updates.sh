@@ -13,6 +13,12 @@ case "${1:-}" in
         esac
         ;;
     install)
+        sleep 0.5 # the window takes its final size
+        clear
+        figlet -f smslant "Updates"
+        echo
+        gum confirm --selected.background="#c0c6d5" --selected.foreground="#2a313c" --prompt.foreground="#e4e2e3" \
+            "DO YOU WANT TO START THE UPDATE NOW?" || exit 0
         echo ":: Fedora"
         sudo dnf upgrade
         echo
