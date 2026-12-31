@@ -4,11 +4,19 @@
 -- Scrolling is the default layout (overrides the dwindle of conf/windows/*.lua).
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
 -- explicit_column_widths = steps used by SUPER + J / K
+-- focus_fit_method = 0: the focused column is centered (1 = just brought into view).
+-- No effect when all the columns fit on the screen: they are centered as a group.
+-- focus_on_close = 2: closing a window goes back to the last used one. With centering,
+-- the default (0) skips a column when closing the first or the last one.
+-- fullscreen_on_one_column = false: a window alone keeps column_width instead of filling the screen.
 hl.config({
+    input = { focus_on_close = 2 },
     general = { layout = "scrolling" },
     scrolling = {
-        column_width = 0.45,
+        column_width = 0.6,
         explicit_column_widths = "0.3, 0.45, 0.6, 0.9",
+        focus_fit_method = 0,
+        fullscreen_on_one_column = false,
     },
 })
 
