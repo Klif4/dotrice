@@ -15,7 +15,7 @@ root="$HOME/.config/dotrice"
 programs=(
     # Hyprland and its session
     hyprland hyprland-uwsm uwsm hyprlock hypridle hyprsunset hyprshutdown hyprpolkitagent
-    xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+    hyprland-guiutils qt6-qtwayland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     # Panels, wallpaper, clipboard, screenshots
     quickshell awww cliphist wl-clipboard grimblast grim slurp swappy hyprpicker ImageMagick
     # Sound, screen, network, Bluetooth, notifications
