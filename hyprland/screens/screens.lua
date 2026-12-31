@@ -13,7 +13,6 @@ hl.monitor({ output = "", mode = "preferred", position = "auto-right", scale = 1
 
 -- @config Screens: Workspaces per screen
 -- Workspaces by POSITION: 1-4 on the left, 5-8 on the right.
--- (hyprmoncfgd disabled: old profile saved in ~/.config/hyprmoncfg/)
 local function place_workspaces()
     local ext = {}
     for _, m in ipairs(hl.get_monitors()) do

@@ -22,6 +22,7 @@ local function hyprland(domain)
 end
 
 -- @config System: Loaded domains
+hyprland("environment")
 hyprland("apps")
 hyprland("workspaces")
 hyprland("animations")

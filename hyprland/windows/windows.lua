@@ -129,10 +129,8 @@ hl.bind(
 -- )
 
 -- @config Windows: Tiled instead of floating
--- Settings windows tiled instead of floating
--- (overrides the float = true rules of conf/ml4w.lua: the last rule wins).
+-- Settings windows always tiled
 -- dotfiles-floating = ML4W terminals: updates, Wi-Fi (ml4w-network), system info.
--- ML4W's size / center / pin are ignored when the window is tiled.
 local tiledApps = {
     [[org\.pulseaudio\.pavucontrol]],        -- sound
     [[blueman-manager]],                     -- Bluetooth
@@ -159,4 +157,32 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = "480 660",
+})
+
+-- @config Windows: Video pop-out (picture-in-picture)
+-- Floating, on every workspace, without taking the focus
+hl.window_rule({
+    name  = "custom-picture-in-picture",
+    match = { title = [[^([Pp]icture[-\s]?[Ii]n[-\s]?[Pp]icture)(.*)$]] },
+    float = true,
+    pin   = true,
+    focus_on_activate = false,
+    no_initial_focus  = true,
+    suppress_event    = "activate",
+})
+
+-- @config Windows: Screen sharing and file choosers
+hl.window_rule({
+    name   = "custom-share-picker",
+    match  = { class = "hyprland-share-picker" },
+    float  = true,
+    pin    = true,
+    center = true,
+    size   = "600 400",
+})
+hl.window_rule({
+    name  = "custom-file-chooser",
+    match = { class = "xdg-desktop-portal-gtk" },
+    float = true,
+    size  = "800 600",
 })
