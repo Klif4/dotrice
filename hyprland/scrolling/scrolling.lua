@@ -9,6 +9,7 @@
 -- focus_on_close = 2: closing a window goes back to the last used one. With centering,
 -- the default (0) skips a column when closing the first or the last one.
 -- fullscreen_on_one_column = false: a window alone keeps column_width instead of filling the screen.
+-- wrap_focus = false: stop at the first / last column instead of looping.
 hl.config({
     input = { focus_on_close = 2 },
     general = { layout = "scrolling" },
@@ -17,6 +18,7 @@ hl.config({
         explicit_column_widths = "0.3, 0.45, 0.6, 0.9",
         focus_fit_method = 0,
         fullscreen_on_one_column = false,
+        wrap_focus = false,
     },
 })
 
@@ -45,20 +47,25 @@ hl.bind(mainMod .. " + X", function()
     if is_scrolling() then hl.dispatch(hl.dsp.layout("fit all")) end
 end, { description = "Fit all columns on screen (scrolling)" })
 
--- SUPER + horizontal wheel: slide the view smoothly (scrolling only)
--- @config Windows: Wheel scrolling speed
--- Many small steps, no notch dropped, and a spring that keeps its momentum
--- from one notch to the next (windowsMove = every window move / resize).
-local slideStep = 150 -- px per notch: higher = faster
+-- SUPER + horizontal wheel: previous / next column (scrolling only)
+-- @config Windows: Wheel between columns
+local columnDelay = 150 -- ms between two columns: lower = faster
 hl.config({ binds = { scroll_event_delay = 0 } })
+-- Spring that keeps its momentum from one column to the next (windowsMove = every
+-- window move / resize).
 hl.curve("slideSpring", { type = "spring", mass = 1, stiffness = 300, damping = 34.64 })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, spring = "slideSpring" })
-hl.bind(mainMod .. " + mouse_right", function()
-    if is_scrolling() then hl.dispatch(hl.dsp.layout("move -" .. slideStep)) end
-end, { description = "Slide view left (scrolling)" })
-hl.bind(mainMod .. " + mouse_left", function()
-    if is_scrolling() then hl.dispatch(hl.dsp.layout("move +" .. slideStep)) end
-end, { description = "Slide view right (scrolling)" })
+local columnWheelLocked = false
+local function wheel_column(direction)
+    return function()
+        if columnWheelLocked or not is_scrolling() then return end
+        columnWheelLocked = true
+        hl.timer(function() columnWheelLocked = false end, { timeout = columnDelay, type = "oneshot" })
+        hl.dispatch(hl.dsp.layout("focus " .. direction))
+    end
+end
+hl.bind(mainMod .. " + mouse_left", wheel_column("l"), { description = "Previous column (scrolling)" })
+hl.bind(mainMod .. " + mouse_right", wheel_column("r"), { description = "Next column (scrolling)" })
 
 -- @config Shortcuts: Wheel between workspaces
 -- SUPER + vertical wheel: same as conf/keybindings/default.lua, but with its own
