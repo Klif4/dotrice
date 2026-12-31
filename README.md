@@ -22,9 +22,13 @@ To add a panel: its folder, then one line in `panels/shell.qml` and one in `pane
 Commented out, their settings are in this repo:
 
 ```lua
+-- require("monitors")
+-- require("conf.monitor")
+-- require("conf.workspace")
 -- require("input")
 -- require("gestures")
 -- require("conf.keybinding")
+-- do local path = ... "hyprmoncfg-monitors.lua" ... (at the end)
 ```
 
 After the `conf.*` lines:
@@ -35,10 +39,4 @@ if f then
     f:close()
     require("custom")
 end
-```
-
-At the very end (lid closed: turn eDP-1 off again after the hyprmoncfg rules):
-
-```lua
-if _G.apply_lid then _G.apply_lid() end
 ```

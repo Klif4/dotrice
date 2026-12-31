@@ -1,5 +1,9 @@
 -- Screens: external screens, workspaces per screen, laptop lid, brightness.
 
+-- @config Screens: Laptop screen
+local laptop = { output = "eDP-1", mode = "1920x1200@59.95", position = "0x0", scale = 1, vrr = 0, disabled = false }
+hl.monitor(laptop)
+
 -- EXTERNAL SCREENS (HP dock) -----------------------------------------------
 -- Port names change at every connection (DP-8, DP-9, DP-12...) and the two
 -- Huawei screens are identical, with no serial number: no name is relied on.
@@ -49,16 +53,17 @@ hl.bind("switch:on:Lid Switch", function()
     end
 end, { locked = true, description = "Lid closed: disable laptop screen" })
 
--- Lid opened: turn eDP-1 back on (settings from monitors.lua)
--- disabled = false is required: otherwise the previous disabled = true still applies
+-- Lid opened: turn eDP-1 back on
+-- (disabled = false in its settings is required: otherwise the previous disabled = true
+-- still applies)
 hl.bind("switch:off:Lid Switch", function()
     hl.exec_cmd("logger -t hypr-lid opened")
-    hl.monitor({ output = "eDP-1", mode = "1920x1200@59.95", position = "0x0", scale = 1.0, vrr = 0, disabled = false })
+    hl.monitor(laptop)
 end, { locked = true, description = "Lid opened: enable laptop screen" })
 
 -- Lid closed at startup (powered on with the dock's button): the switch:on
 -- event comes only once, too early, then the dock reconfigures the screens and
--- monitors.lua turns eDP-1 back on. So the real state of the lid is read again at
+-- eDP-1 comes back on. So the real state of the lid is read again at
 -- every screen change and when the config is loaded.
 local function apply_lid()
     local f = io.open("/proc/acpi/button/lid/LID0/state")
@@ -75,7 +80,6 @@ local function apply_lid()
 end
 hl.on("monitor.added", apply_lid)
 hl.on("monitor.layout_changed", apply_lid)
-_G.apply_lid = apply_lid
 apply_lid()
 
 -- @config Screens: Brightness keys
