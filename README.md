@@ -6,6 +6,7 @@ My layer on top of Hyprland and the ML4W dotfiles, organised by domain.
 - `hyprland/<domain>/`: how the desktop behaves (shortcuts, rules, scripts)
 - `kitty/`: the terminal
 - `gtk/`: colors, icons and font of the GTK apps (Nautilus...)
+- `qt/`: look of the Qt apps (VLC...), written by the `qt6ct` program
 - `panels/`: the Quickshell panels, one folder per panel (`.qml`, commands, `.lua` for its shortcut)
 - `panels/shared/`: look and window shared by all the panels
 - `panels/config/`: the config menu, "Hypr Settings" in the launcher: opens a setting in nvim, at the right line

@@ -35,3 +35,8 @@ for v in 3 4; do
     link gtk/gtk.css "$HOME/.config/gtk-$v.0/gtk.css"
     link "gtk/settings-$v.ini" "$HOME/.config/gtk-$v.0/settings.ini"
 done
+# Lock screen
+link hyprland/session/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
+# Qt apps (VLC...)
+[ -L "$HOME/.config/qt6ct" ] && rm "$HOME/.config/qt6ct"
+link qt/qt6ct.conf "$HOME/.config/qt6ct/qt6ct.conf"

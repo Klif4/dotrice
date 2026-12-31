@@ -23,7 +23,7 @@ Scope {
     readonly property int maxListHeight: 680
     readonly property int rowHeight: 36
     // Groups in this order; the others come next
-    readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Terminal", "Panel style", "Panels", "Shortcuts", "System"]
+    readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Lock screen", "Terminal", "Panel style", "Panels", "Shortcuts", "System"]
 
     readonly property string folder: Quickshell.env("HOME") + "/.config/hypr-custom/"
 
