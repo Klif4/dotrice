@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Hypr Settings
+Comment=Open the config of hypr-custom at the right line
+Exec=sh -c "exec quickshell -p ~/.config/panels ipc call config open"
+Terminal=false
+Icon=preferences-system
+Categories=Settings;
+Keywords=config;appearance;gaps;border;shadow;panels;hyprland;

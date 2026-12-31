@@ -13,6 +13,7 @@ PanelWindow {
     required property string layerName // used by the rules in hyprland.lua
     required property bool shown
     required property real boxHeight
+    property real boxWidth: width - (fromRight ? Style.gap : 0) // narrower than the window: stays centered in it
     property bool centered: false // top center instead of top right
     property bool middle: false // slides down to the middle of the screen (with centered)
     property bool fromRight: false // slides in from the right edge (not with centered)
@@ -78,9 +79,9 @@ PanelWindow {
 
     Rectangle {
         id: frame
-        width: parent.width - (win.fromRight ? Style.gap : 0)
+        width: win.boxWidth
         height: win.boxHeight
-        x: win.fromRight ? parent.width * (1 - win.slide) : 0
+        x: win.fromRight ? parent.width * (1 - win.slide) : (parent.width - width) / 2
         y: win.fromRight ? win.topGap : -height + (height + win.topGap) * win.slide
         clip: true
         color: Style.followWallpaper ? Style.surface : "transparent" // while the image loads
@@ -89,8 +90,9 @@ PanelWindow {
             NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
         }
 
-        Backdrop { // as tall as the window: the image keeps its size
-            width: parent.width
+        Backdrop { // as large as the window: the image keeps its size
+            x: win.fromRight ? 0 : -frame.x
+            width: win.fromRight ? parent.width : win.width
             height: win.implicitHeight - win.topGap + Style.gap
             dim: win.dim
         }

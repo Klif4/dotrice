@@ -24,5 +24,5 @@ link custom.lua "$HOME/.config/hypr/custom.lua"
 link panels "$HOME/.config/panels"
 # Replaces SwayNC's command, see panels/notifications/swaync-client
 link panels/notifications/swaync-client "$HOME/.local/bin/swaync-client"
-# Puts the Settings app in the launcher
-link settings/hypr-custom-settings.desktop "$HOME/.local/share/applications/hypr-custom-settings.desktop"
+# Puts the config menu in the launcher
+link panels/config/hypr-custom-settings.desktop "$HOME/.local/share/applications/hypr-custom-settings.desktop"

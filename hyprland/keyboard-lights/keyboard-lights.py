@@ -16,10 +16,12 @@ import select
 import sys
 import time
 
-PURPLE, CYAN, RED, GREEN = 0x8000FF, 0x00D4FF, 0xE01B24, 0x57E389
+# @config Input: Keyboard lights, colors
+PURPLE, CYAN, RED, GREEN, PINK = 0x8000FF, 0x00D4FF, 0xE01B24, 0x57E389, 0xFF3090
 WHITE = 0xFFFFFF
 DIM = 0x737373  # the white keys while SUPER is held: low white (0x000000 = off)
 
+# @config Input: Keyboard lights, keys
 # Colors while SUPER is held. Key numbers follow the US layout: the comments
 # give the AZERTY key.
 SUPER_COLORS = {
@@ -37,7 +39,9 @@ SUPER_COLORS = {
     25: CYAN,    # Y
     41: CYAN,    # Space
     1: RED,      # Q
-    **dict.fromkeys(range(27, 35), GREEN),  # 1 to 8, top row
+    # Workspaces, top row: one color per screen
+    **dict.fromkeys(range(27, 31), GREEN),  # 1 to 4
+    **dict.fromkeys(range(31, 35), PINK),   # 5 to 8
 }
 
 SOLAAR = os.path.expanduser("~/.config/solaar/config.yaml")

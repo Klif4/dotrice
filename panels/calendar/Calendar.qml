@@ -18,6 +18,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Calendar
     // Settings
     readonly property int panelWidth: 420
     readonly property int rowHeight: 40

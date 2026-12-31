@@ -1,4 +1,5 @@
 -- SUPER + P: Pomodoro timer (Pomodoro.qml)
+-- @config Shortcuts: Pomodoro
 hl.bind(
     mainMod .. " + P",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call pomodoro toggle"),

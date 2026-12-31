@@ -1,5 +1,6 @@
 -- Volume keys.
 
+-- @config Input: Volume keys and step
 -- Volume: tuned for the keyboard's wheel (overrides conf/keybindings/default.lua)
 -- 2% steps instead of 5%, no repeating (one notch = one step), and flock
 -- serializes the wpctl calls: otherwise several quick notches read/write in parallel

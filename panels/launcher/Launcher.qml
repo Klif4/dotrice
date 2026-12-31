@@ -21,10 +21,11 @@ import "../vaults"
 Scope {
     id: root
 
-    // Settings. Settings.get: chosen in the Settings app, default values in settings/defaults.json
-    readonly property real zoom: Settings.get("launcherZoom") // size of everything in the panel
-    readonly property int columns: Settings.get("launcherColumns") // applications per line
-    readonly property int rows: Math.min(Settings.get("launcherRows"), // lines visible at once
+    // @config Panels: Launcher
+    // Settings
+    readonly property real zoom: 1.4 // size of everything in the panel
+    readonly property int columns: 4 // applications per line
+    readonly property int rows: Math.min(6, // lines visible at once
         Math.floor(((win.screen?.height ?? 1080) - 2 * px(16) - 2 * Style.gap) / cellSize)) // that fit on the screen
     readonly property int cellSize: px(82) // square
     readonly property int panelWidth: 2 * (columns * cellSize + 2 * px(16)) // search | applications

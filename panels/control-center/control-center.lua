@@ -1,6 +1,7 @@
 -- SUPER + A: control center, Wi-Fi / sound / microphone (ControlCenter.qml)
 -- Old rofi menu kept: ~/.config/hypr-custom/hyprland/audio/audio-switch.sh
 -- (it opens as a fallback if the panel does not respond)
+-- @config Shortcuts: Control center
 hl.bind(
     mainMod .. " + A",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call control-center toggle || ~/.config/hypr-custom/hyprland/audio/audio-switch.sh"),

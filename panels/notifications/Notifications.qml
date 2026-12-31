@@ -20,6 +20,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Notifications
     // Settings
     readonly property int panelWidth: 440
     readonly property int popupWidth: 380

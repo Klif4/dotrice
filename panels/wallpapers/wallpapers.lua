@@ -1,6 +1,7 @@
 -- SUPER + W: wallpaper selector (Wallpapers.qml)
 -- instead of the ML4W window, which opens as a fallback if the panel does not respond.
 -- The old ML4W shortcut (SUPER + CTRL + W) is disabled.
+-- @config Shortcuts: Wallpapers
 hl.unbind(mainMod .. " + CTRL + W")
 hl.bind(
     mainMod .. " + W",

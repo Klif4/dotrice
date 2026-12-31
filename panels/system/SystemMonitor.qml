@@ -18,6 +18,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: System monitor
     // Settings
     readonly property int panelWidth: 400
     readonly property color good: "#86d9a0"

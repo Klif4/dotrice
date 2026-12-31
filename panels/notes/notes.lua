@@ -1,4 +1,5 @@
 -- SUPER + N: quick note, saved in the inbox of the Obsidian vault (Note.qml)
+-- @config Shortcuts: Quick note
 hl.bind(
     mainMod .. " + N",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call note toggle"),

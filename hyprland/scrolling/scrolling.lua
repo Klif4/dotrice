@@ -1,5 +1,6 @@
 -- Scrolling layout and mouse wheel.
 
+-- @config Windows: Layout and column widths
 -- Scrolling is the default layout (overrides the dwindle of conf/windows/*.lua).
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
 -- explicit_column_widths = steps used by SUPER + J / K
@@ -20,6 +21,7 @@ local function is_scrolling()
     return ws ~= nil and ws.tiled_layout == "scrolling"
 end
 
+-- @config Shortcuts: Columns
 -- SUPER + J / K: narrower / wider column in scrolling, togglesplit / swapsplit otherwise
 hl.unbind(mainMod .. " + J")
 hl.unbind(mainMod .. " + K")
@@ -36,6 +38,7 @@ hl.bind(mainMod .. " + X", function()
 end, { description = "Fit all columns on screen (scrolling)" })
 
 -- SUPER + horizontal wheel: slide the view smoothly (scrolling only)
+-- @config Windows: Wheel scrolling speed
 -- Many small steps, no notch dropped, and a spring that keeps its momentum
 -- from one notch to the next (windowsMove = every window move / resize).
 local slideStep = 150 -- px per notch: higher = faster
@@ -49,6 +52,7 @@ hl.bind(mainMod .. " + mouse_left", function()
     if is_scrolling() then hl.dispatch(hl.dsp.layout("move +" .. slideStep)) end
 end, { description = "Slide view right (scrolling)" })
 
+-- @config Shortcuts: Wheel between workspaces
 -- SUPER + vertical wheel: same as conf/keybindings/default.lua, but with its own
 -- 300 ms limit, since scroll_event_delay is now 0
 local wsWheelLocked = false

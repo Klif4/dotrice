@@ -9,16 +9,21 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    // Settings. Settings.get: chosen in the Settings app, default values in settings/defaults.json
-    readonly property int openMs: Settings.get("panelOpenMs")
-    readonly property int closeMs: Settings.get("panelCloseMs")
+    // Settings
+    // @config Panel style: Opening and closing speed
+    readonly property int openMs: 200
+    readonly property int closeMs: 150
+    // @config Panel style: Gap and outline
     readonly property int gap: 6 // space with the screen edges (windows: 12)
     readonly property int outlineWidth: 1
-    readonly property real outlineOpacity: Settings.get("panelOutline") // visibility of the outline, 0 to 1
-    readonly property real highlight: Settings.get("panelHighlight") // strength of the selection, 0 to 1
-    readonly property real backgroundDim: Settings.get("panelDim") // darkness over the wallpaper, or strength of the gray, 0 to 1
-    readonly property real backgroundDimCenter: Settings.get("panelCenterDim") // same, for the launcher and the wallpapers
-    readonly property real fieldDim: Settings.get("panelTileDim") // tiles and text fields, 0 to 1
+    readonly property real outlineOpacity: 0.45 // visibility of the outline, 0 to 1
+    // @config Panel style: Selection strength
+    readonly property real highlight: 0.34 // strength of the selection, 0 to 1
+    // @config Panel style: Background darkness
+    readonly property real backgroundDim: 0.85 // darkness over the wallpaper, or strength of the gray, 0 to 1
+    readonly property real backgroundDimCenter: 0.45 // same, for the launcher and the wallpapers
+    readonly property real fieldDim: 0.5 // tiles and text fields, 0 to 1
+    // @config Panel style: Fonts
     readonly property string fontFamily: "Fira Sans"
     readonly property string iconFamily: "FiraCode Nerd Font"
 
@@ -57,7 +62,8 @@ Singleton {
 
     // Background: ML4W's blurred wallpaper, or a translucent gray. Hyprland blurs what is
     // behind the gray: see the layer rule in ../hyprland.lua
-    readonly property bool followWallpaper: Settings.get("panelFollowWallpaper")
+    // @config Panel style: Follow the wallpaper
+    readonly property bool followWallpaper: false
     readonly property color gray: Qt.hsla(0, 0, surface.hslLightness + (surface.hslLightness < 0.5 ? 0.06 : 0), 1)
     readonly property string wallpaper: Quickshell.env("HOME") + "/.cache/ml4w/hyprland-dotfiles/blurred_wallpaper.png"
     readonly property string wallpaperSource: "file://" + wallpaper + "?" + wallpaperVersion

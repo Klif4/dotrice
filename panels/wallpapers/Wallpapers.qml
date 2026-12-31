@@ -14,6 +14,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Wallpapers
     // Settings
     readonly property int panelWidth: 1008
     readonly property int columns: 4

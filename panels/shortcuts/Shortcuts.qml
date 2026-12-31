@@ -16,6 +16,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Shortcuts list
     // Settings
     readonly property int panelWidth: 680
     readonly property int maxListHeight: 680

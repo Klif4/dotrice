@@ -14,6 +14,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Clipboard
     // Settings
     readonly property int panelWidth: 500
     readonly property int maxListHeight: 442

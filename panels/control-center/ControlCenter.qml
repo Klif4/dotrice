@@ -27,6 +27,7 @@ Scope {
     id: root
     required property var notifications // Notifications.qml
 
+    // @config Panels: Control center
     // Settings
     readonly property int panelWidth: 400
     readonly property int rowHeight: 34

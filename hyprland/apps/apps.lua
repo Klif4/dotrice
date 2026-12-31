@@ -1,5 +1,6 @@
 -- Shortcuts that open applications.
 
+-- @config Shortcuts: Applications
 -- SUPER + C: Claude Code instead of the calculator.
 -- The actual command lives in ~/.local/share/applications/claude-code.desktop
 hl.unbind(mainMod .. " + C")

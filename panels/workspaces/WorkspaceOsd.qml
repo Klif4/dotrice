@@ -10,6 +10,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Workspace OSD
     // Settings
     readonly property int displayMs: 600
     readonly property int fadeMs: 150

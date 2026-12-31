@@ -1,9 +1,20 @@
 -- Windows: maximize, close, and rules (tiled / floating).
 
+-- @config Windows: Maximize
 -- SUPER + RETURN: maximize instead of the terminal.
 -- In scrolling, Hyprland restores the column width but not the view position (the
 -- window ends up on the left): remember where the window was, then slide it back.
 local maximizedFrom = {} -- window address -> { x, workspace } before maximizing
+
+-- Un-maximizing: "move" below changes the focus for an instant. No border fade
+-- meanwhile, or the borders would flash.
+local function pause_border_fade()
+    hl.animation({ leaf = "border", enabled = false })
+    hl.timer(function()
+        -- same as conf/animations/default.lua
+        hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
+    end, { timeout = 250, type = "oneshot" })
+end
 
 local function toggle_maximize()
     local win = hl.get_active_window()
@@ -13,6 +24,8 @@ local function toggle_maximize()
 
     if win.fullscreen == 0 then
         maximizedFrom[address] = scrolling and { x = win.at.x, workspace = win.workspace.id } or nil
+    else
+        pause_border_fade()
     end
     hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
@@ -25,13 +38,18 @@ local function toggle_maximize()
     local delta = math.floor(from.x - win.at.x + 0.5)
     if delta == 0 then return end
     hl.dispatch(hl.dsp.layout(string.format("move %+d", delta)))
-    -- "move" focuses the column at the center: give the focus back to the window
+    -- "move" focuses the column at the center: give the focus back to the window,
+    -- without moving the mouse
+    local noWarps = hl.get_config("cursor.no_warps")
+    hl.config({ cursor = { no_warps = true } })
     hl.dispatch(hl.dsp.focus({ window = "address:" .. address }))
+    hl.config({ cursor = { no_warps = noWarps } })
 end
 
 hl.unbind(mainMod .. " + RETURN")
 hl.bind(mainMod .. " + RETURN", toggle_maximize, { description = "Toggle Maximize Window" })
 
+-- @config Shortcuts: Close the windows of a workspace
 -- SUPER + CTRL + Q: close all windows of the workspace except the focused one
 hl.bind(
     mainMod .. " + CTRL + Q",
@@ -59,6 +77,7 @@ hl.bind(
 --     { description = "Next workspace on current monitor" }
 -- )
 
+-- @config Windows: Tiled instead of floating
 -- Settings windows tiled instead of floating
 -- (overrides the float = true rules of conf/ml4w.lua: the last rule wins).
 -- dotfiles-floating = ML4W terminals: updates, Wi-Fi (ml4w-network), system info.
@@ -80,6 +99,7 @@ hl.window_rule({
     float = false,
 })
 
+-- @config Windows: Bitwarden pop-ups
 -- Bitwarden extension pop-ups (unlock, passkey) floating instead of tiled
 -- The class contains the ID of the Bitwarden extension in Brave.
 hl.window_rule({
@@ -90,6 +110,7 @@ hl.window_rule({
     size   = "480 660",
 })
 
+-- @config Shortcuts: Disabled ML4W shortcuts
 -- Unused ML4W shortcuts on F, T and G
 hl.unbind(mainMod .. " + F")
 hl.unbind(mainMod .. " + T")

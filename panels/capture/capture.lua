@@ -1,4 +1,5 @@
 -- PRINT SCREEN: select an area right away, copied to the clipboard (no panel, no delay, no file)
+-- @config Shortcuts: Screenshot
 hl.bind(
     "PRINT",
     hl.dsp.exec_cmd("~/.config/panels/capture/shot.sh take area copy"),

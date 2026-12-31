@@ -1,9 +1,4 @@
 -- Gaps, corners, borders, shadows.
--- The numbers come from the Settings app (settings/), which runs this file again
--- at every change. Default values: settings/defaults.json
-
--- dofile, not require: the values must be read again each time
-local settings = dofile(os.getenv("HOME") .. "/.config/hypr-custom/hyprland/settings.lua")
 
 -- Active window easier to spot, without overdoing it
 -- (overrides conf/windows/transparent.lua: 1 px white→dark border, which
@@ -13,9 +8,12 @@ local function with_alpha(c, a) return (c:gsub("%x%x%)$", a .. ")")) end
 
 hl.config({
     general = {
-        gaps_in     = settings.gapsIn,
-        gaps_out    = settings.gapsOut,
-        border_size = settings.borderSize,
+        -- @config Appearance: Gaps
+        gaps_in     = 6,
+        gaps_out    = 12,
+        -- @config Appearance: Border thickness
+        border_size = 3,
+        -- @config Appearance: Border colors
         col = {
             -- light gradient all the way around: the frame stays readable everywhere
             active_border   = { colors = { primary, tertiary }, angle = 45 },
@@ -24,14 +22,17 @@ hl.config({
         },
     },
     decoration = {
-        rounding = settings.rounding,
+        -- @config Appearance: Rounded corners
+        rounding = 0,
+        -- @config Appearance: Darken inactive windows
         -- inactive windows fade slightly
-        dim_inactive = settings.dimInactive,
-        dim_strength = settings.dimStrength,
+        dim_inactive = true,
+        dim_strength = 0.12,
+        -- @config Appearance: Shadow
         -- only the active window has a shadow: it "floats" above the others
         shadow = {
-            enabled        = settings.shadow,
-            range          = settings.shadowRange,
+            enabled        = true,
+            range          = 32,
             color          = "rgba(00000070)",
             color_inactive = "rgba(00000000)",
         },

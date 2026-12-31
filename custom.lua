@@ -2,6 +2,7 @@
 -- Loaded LAST by ~/.config/hypr/hyprland.lua (ML4W), after conf/*, through the link
 -- ~/.config/hypr/custom.lua. After a change: hyprctl reload
 
+-- @config Shortcuts: Main key
 -- Main key of all the shortcuts. Not local: every domain and panel uses it.
 mainMod = "SUPER"
 
@@ -20,6 +21,7 @@ local function hyprland(domain)
     load_domain(domain, home .. "/.config/hypr-custom/hyprland/" .. domain .. "/" .. domain .. ".lua")
 end
 
+-- @config System: Loaded domains
 hyprland("apps")
 hyprland("windows")
 hyprland("scrolling")

@@ -1,5 +1,6 @@
 -- SUPER + CTRL + C: calendar (Calendar.qml)
 -- instead of the ML4W calendar, which opens as a fallback if the panel does not respond
+-- @config Shortcuts: Calendar
 hl.unbind(mainMod .. " + CTRL + C")
 hl.bind(
     mainMod .. " + CTRL + C",

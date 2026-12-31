@@ -19,6 +19,7 @@ import "../shared"
 Scope {
     id: root
 
+    // @config Panels: Quick note
     // Settings
     readonly property string inbox: Quickshell.env("HOME") + "/Work/Obsidian/second-brain/0 - Inbox"
     readonly property int panelWidth: 560
