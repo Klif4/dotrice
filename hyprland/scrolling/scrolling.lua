@@ -1,7 +1,7 @@
 -- Scrolling layout and mouse wheel.
 
 -- @config Windows: Layout and column widths
--- Scrolling is the default layout (overrides the dwindle of conf/windows/*.lua).
+-- Scrolling is the default layout.
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
 -- explicit_column_widths = steps used by SUPER + J / K
 -- focus_fit_method = 0: the focused column is centered (1 = just brought into view).

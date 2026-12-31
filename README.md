@@ -27,6 +27,13 @@ Commented out, their settings are in this repo:
 -- require("conf.workspace")
 -- require("input")
 -- require("gestures")
+-- require("colors")
+-- require("conf.window")
+-- require("conf.decoration")
+-- require("conf.layout")
+-- require("conf.misc")
+-- require("conf.windowrule")
+-- require("conf.animation")
 -- require("conf.keybinding")
 -- do local path = ... "hyprmoncfg-monitors.lua" ... (at the end)
 ```

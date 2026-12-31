@@ -1,8 +1,6 @@
--- Gaps, corners, borders, shadows.
+-- Gaps, corners, borders, shadows, blur, opacity.
 
 -- Active window easier to spot, without overdoing it
--- (overrides conf/windows/transparent.lua: 1 px white→dark border, which
--- blended into the inactive border on the lower half).
 
 hl.config({
     general = {
@@ -22,6 +20,10 @@ hl.config({
     decoration = {
         -- @config Appearance: Rounded corners
         rounding = 0,
+        -- @config Appearance: Window opacity
+        active_opacity     = 1.0,
+        inactive_opacity   = 0.9,
+        fullscreen_opacity = 1.0,
         -- @config Appearance: Darken inactive windows
         -- inactive windows fade slightly
         dim_inactive = true,
@@ -31,8 +33,29 @@ hl.config({
         shadow = {
             enabled        = true,
             range          = 32,
+            render_power   = 2,
             color          = "rgba(00000070)",
             color_inactive = "rgba(00000000)",
         },
+        -- @config Appearance: Blur
+        -- behind see-through windows. xray: shows the wallpaper, not the windows in between
+        blur = {
+            enabled           = true,
+            size              = 4,
+            passes            = 4,
+            new_optimizations = true,
+            ignore_opacity    = true,
+            xray              = true,
+            vibrancy          = 0.1696,
+        },
+    },
+})
+
+-- Hyprland's own logo, wallpaper and splash text: off
+hl.config({
+    misc = {
+        disable_hyprland_logo    = true,
+        disable_splash_rendering = true,
+        force_default_wallpaper  = 0,
     },
 })

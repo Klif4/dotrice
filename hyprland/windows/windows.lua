@@ -1,5 +1,17 @@
 -- Windows: maximize, close, and rules (tiled / floating).
 
+-- @config Windows: General behavior
+hl.config({
+    general = { resize_on_border = true }, -- drag a border with the mouse to resize
+    dwindle = { preserve_split = true },
+    binds = { allow_workspace_cycles = true },
+    misc = {
+        initial_workspace_tracking = 1, -- an app opens on the workspace it was started from
+        on_focus_under_fullscreen  = 1,
+        allow_session_lock_restore = true, -- the lock screen can restart if it crashes
+    },
+})
+
 -- @config Windows: Maximize
 -- SUPER + RETURN: maximize.
 -- In scrolling, Hyprland restores the column width but not the view position (the
@@ -11,7 +23,7 @@ local maximizedFrom = {} -- window address -> { x, workspace } before maximizing
 local function pause_border_fade()
     hl.animation({ leaf = "border", enabled = false })
     hl.timer(function()
-        -- same as conf/animations/default.lua
+        -- same as animations.lua
         hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
     end, { timeout = 250, type = "oneshot" })
 end

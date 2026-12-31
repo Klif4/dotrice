@@ -24,6 +24,7 @@ end
 -- @config System: Loaded domains
 hyprland("apps")
 hyprland("workspaces")
+hyprland("animations")
 hyprland("windows")
 hyprland("scrolling")
 hyprland("audio")
