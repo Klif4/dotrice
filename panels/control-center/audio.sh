@@ -3,8 +3,7 @@
 #   audio.sh list              -> JSON {aec, devices: [{kind, name, desc, current}]}
 #   audio.sh set KIND NAME     -> switch the output (sink) or microphone (source)
 #
-# Same logic as ~/.config/dotrice/hyprland/audio/audio-switch.sh (rofi version):
-# with the echo-cancel filter running, apps stay on the virtual devices and only
+# With the echo-cancel filter running, apps stay on the virtual devices and only
 # the real device behind the filter changes. Without it, the system default
 # changes and the running streams are moved.
 

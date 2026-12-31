@@ -130,16 +130,13 @@ hl.bind(
 
 -- @config Windows: Tiled instead of floating
 -- Settings windows always tiled
--- dotfiles-floating = ML4W terminals: Wi-Fi (ml4w-network), system info.
 local tiledApps = {
     [[org\.pulseaudio\.pavucontrol]],        -- sound
     [[blueman-manager]],                     -- Bluetooth
     [[nm-connection-editor]],                -- network connections
-    [[dotfiles-floating]],                   -- updates, Wi-Fi, system info
     [[nwg-look]],                            -- GTK theme
     [[nwg-displays]],                        -- screens
     [[io\.missioncenter\.MissionCenter]],    -- system monitor
-    [[io\.github\.bluemancz\.hyprmod]],      -- Hyprland settings
     [[org\.gnome\.Calculator]],              -- calculator
 }
 hl.window_rule({

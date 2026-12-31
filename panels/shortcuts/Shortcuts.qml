@@ -37,7 +37,7 @@ Scope {
         "xf86audionext": "NEXT", "xf86audioprev": "PREVIOUS",
         "xf86audioplay": "PLAY", "xf86audiopause": "PAUSE"
     })
-    // Shortcuts that ML4W's config leaves without a description
+    // Shortcuts without a description
     readonly property var missingNames: ({
         "65 right": "Increase window width", "65 left": "Reduce window width",
         "65 down": "Increase window height", "65 up": "Reduce window height",

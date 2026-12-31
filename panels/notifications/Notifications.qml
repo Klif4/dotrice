@@ -175,7 +175,7 @@ Scope {
         function toggle(): void { root.shown ? root.close() : root.open(); }
         function close(): void { root.close(); }
         function dnd(): void { root.dnd = !root.dnd; }
-        function count(): int { return root.notes.length; } // used by swaync-client
+        function count(): int { return root.notes.length; }
     }
 
     Timer {
