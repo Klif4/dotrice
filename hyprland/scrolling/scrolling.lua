@@ -46,17 +46,29 @@ hl.bind(mainMod .. " + X", function()
 end, { description = "Fit all columns on screen (scrolling)" })
 
 -- SUPER + horizontal wheel: previous / next column (scrolling only)
--- @config Windows: Wheel between columns
-local columnDelay = 150 -- ms between two columns: lower = faster
+-- @config Windows: Horizontal wheel sensitivity
+local columnNotches = 2 -- notches to change column: higher = less sensitive
+local columnDelay = 50 -- ms between two columns: higher = slower
 hl.config({ binds = { scroll_event_delay = 0 } })
 -- Spring that keeps its momentum from one column to the next (windowsMove = every
 -- window move / resize).
 hl.curve("slideSpring", { type = "spring", mass = 1, stiffness = 300, damping = 34.64 })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, spring = "slideSpring" })
 local columnWheelLocked = false
+local notches, notchDirection, notchId = 0, nil, 0
 local function wheel_column(direction)
     return function()
         if columnWheelLocked or not is_scrolling() then return end
+        -- count again from zero after a change of direction or a pause
+        if direction ~= notchDirection then notches, notchDirection = 0, direction end
+        notches = notches + 1
+        notchId = notchId + 1
+        if notches < columnNotches then
+            local id = notchId
+            hl.timer(function() if id == notchId then notches = 0 end end, { timeout = 500, type = "oneshot" })
+            return
+        end
+        notches = 0
         columnWheelLocked = true
         hl.timer(function() columnWheelLocked = false end, { timeout = columnDelay, type = "oneshot" })
         hl.dispatch(hl.dsp.layout("focus " .. direction))

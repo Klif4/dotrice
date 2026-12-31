@@ -18,7 +18,6 @@ for _, name in ipairs({
     "pomodoro",
     "usage",
     "system",
-    "calendar",
     "shortcuts",
     "config",
 }) do
@@ -37,7 +36,7 @@ hl.layer_rule({
     match = { namespace = "^(.*-panel|control-center|app-launcher|notification-popups)$" },
     blur = true,
     ignore_alpha = 0.05,
-    xray = false,
+    xray = true,
 })
 
 -- Start "quickshell", not "qs": ml4w-autostart runs "killall qs".
