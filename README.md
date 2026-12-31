@@ -19,9 +19,11 @@ To add a panel: its folder, then one line in `panels/shell.qml` and one in `pane
 
 ## Required in ML4W's `~/.config/hypr/hyprland.lua`
 
-Commented out, all the shortcuts are in this repo:
+Commented out, their settings are in this repo:
 
 ```lua
+-- require("input")
+-- require("gestures")
 -- require("conf.keybinding")
 ```
 
