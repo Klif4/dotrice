@@ -1,8 +1,5 @@
--- Notifications (Notifications.qml), replacing SwayNC. No shortcut; to open them:
+-- Notifications (Notifications.qml). No shortcut; to open them:
 --   quickshell -p ~/.config/panels ipc call notifications toggle
--- SwayNC is still installed: a notification sent before the panels are ready starts it.
--- notif.sh then stops it.
--- If the panels are not running, SwayNC comes back by itself at the next notification.
 
 -- The panel animates itself: no Hyprland animation (name = "layerName" or namespace in the .qml)
 hl.layer_rule({ match = { namespace = "notifications-panel" }, no_anim = true })

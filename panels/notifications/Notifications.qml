@@ -1,4 +1,4 @@
-// Notifications, in place of SwayNC: popups at the top right, and the list of
+// Notifications: popups at the top right, and the list of
 // past ones (SUPER + N, or the tile of the control center). Commands:
 //   quickshell -p ~/.config/panels ipc call notifications toggle
 //   quickshell -p ~/.config/panels ipc call notifications dnd
@@ -166,9 +166,6 @@ Scope {
                 root.popUp(n);
         }
     }
-
-    // SwayNC may have started first: it has to leave the place
-    Process { command: [Quickshell.shellPath("notifications/notif.sh")]; running: true }
 
     IpcHandler {
         target: "notifications"
