@@ -31,6 +31,7 @@ Commented out, their settings are in this repo:
 -- require("input")
 -- require("gestures")
 -- require("colors")
+-- require("conf.autostart")
 -- require("conf.environment")
 -- require("conf.window")
 -- require("conf.decoration")

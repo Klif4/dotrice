@@ -167,7 +167,7 @@ Scope {
         }
     }
 
-    // SwayNC is started by ML4W: it has to leave the place
+    // SwayNC may have started first: it has to leave the place
     Process { command: [Quickshell.shellPath("notifications/notif.sh")]; running: true }
 
     IpcHandler {

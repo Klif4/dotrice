@@ -34,6 +34,7 @@ hyprland("keyboard-lights")
 hyprland("appearance")
 hyprland("screens")
 hyprland("session")
+hyprland("startup")
 
 -- Quickshell panels: their shortcuts, layer rules and startup
 load_domain("panels", home .. "/.config/panels/hyprland.lua")

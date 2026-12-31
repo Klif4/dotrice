@@ -4,6 +4,7 @@
 #   wall.sh effects       -> effect names
 #   wall.sh apply PATH [OPTIONS]  -> set this wallpaper
 #   wall.sh random [OPTIONS]      -> set a random one
+#   wall.sh restore       -> at login: the current one, on the screens that show nothing
 #   wall.sh effect NAME   -> choose an effect and apply it to the current wallpaper
 #   wall.sh folder PATH      -> save the wallpaper folder
 #   wall.sh transition NAME  -> save the transition
@@ -93,6 +94,14 @@ case "${1:-}" in
         image=$(list | shuf -n 1)
         apply "$image" "${@:2}"
         ;;
+    restore)
+        [[ -s $state/current ]] || exit 0
+        for _ in {1..50}; do awww query &>/dev/null && break; sleep 0.2; done
+        sleep 3 # the screens of the dock come a bit later
+        awww query | sed -nE 's/^[^:]*: ([^:]+): .*displaying: color.*/\1/p' | while read -r screen; do
+            apply "$(cat "$state/current")" --monitor "$screen" --keep-lock-screen
+        done
+        ;;
     effect)
         [[ " off ${effects[*]} " == *" ${2:-?} "* ]] || exit 2
         printf '%s\n' "$2" >"$state/effect"
@@ -106,5 +115,5 @@ case "${1:-}" in
         [[ ${2:-} =~ ^(simple|left|right|top|bottom|center|any|random|none)$ ]] || exit 2
         printf '%s\n' "$2" >"$state/transition"
         ;;
-    *) echo "usage: wall.sh list | effects | apply PATH | random | effect NAME | folder PATH | transition NAME" >&2; exit 2 ;;
+    *) echo "usage: wall.sh list | effects | apply PATH | random | restore | effect NAME | folder PATH | transition NAME" >&2; exit 2 ;;
 esac

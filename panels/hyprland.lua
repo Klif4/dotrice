@@ -39,7 +39,7 @@ hl.layer_rule({
     xray = true,
 })
 
--- Start "quickshell", not "qs": ml4w-autostart runs "killall qs".
+-- @config System: Start of the panels
 hl.on("hyprland.start", function()
     hl.exec_cmd("quickshell -p ~/.config/panels")
 end)
