@@ -1,9 +1,82 @@
 #!/bin/bash
-# Creates the links from the places Hyprland and the panels read to this folder.
+# Installs everything on a new Fedora. Can be run again: what is already there is kept.
+#   install.sh        -> programs, fonts, icons, folders, links
+#   install.sh links  -> only the links
+#
+# Links: from the places Hyprland and the panels read to this folder.
 # An existing file is never overwritten: it is renamed to <name>.before-dotrice.
 # An existing link is simply replaced.
 set -euo pipefail
 root="$HOME/.config/dotrice"
+[ -f "$root/install.sh" ] || { echo "stop: this repo has to be in $root" >&2; exit 1; }
+
+# ------------------------------------------------------------- Programs
+
+programs=(
+    # Hyprland and its session
+    hyprland hyprland-uwsm uwsm hyprlock hypridle hyprsunset hyprshutdown hyprpolkitagent
+    xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+    # Panels, wallpaper, clipboard, screenshots
+    quickshell awww cliphist wl-clipboard grimblast grim slurp swappy hyprpicker ImageMagick
+    # Sound, screen, network, Bluetooth, notifications
+    playerctl brightnessctl pulseaudio-utils network-manager-applet blueman libnotify
+    # Apps and commands used by the shortcuts and the panels
+    kitty neovim nautilus flatpak qt6ct python3 jq gum figlet
+    # Mouse pointer
+    bibata-cursor-themes
+)
+
+install_programs() {
+    echo ":: Programs"
+    sudo dnf install -y dnf5-plugins # for "dnf copr"
+    sudo dnf copr enable -y lionheartp/Hyprland   # Hyprland, Quickshell, awww...
+    sudo dnf copr enable -y peterwu/rendezvous    # Bibata mouse pointer
+    sudo dnf install -y "${programs[@]}"
+}
+
+# ------------------------------------------------------ Fonts and icons
+
+fonts="$HOME/.local/share/fonts"
+icons="$HOME/.local/share/icons"
+
+has_font() { [ -n "$(fc-list "$1" family)" ]; }
+download() { curl -fL --retry 3 --progress-bar "$1" -o "$2"; }
+
+install_fonts_and_icons() {
+    local tmp name style
+    tmp=$(mktemp -d)
+    trap "rm -rf '$tmp'" EXIT
+
+    echo ":: Fonts"
+    for name in FiraCode JetBrainsMono; do # icons of the panels, terminal
+        has_font "$name Nerd Font" && { echo "ok      $name Nerd Font"; continue; }
+        download "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$name.tar.xz" "$tmp/$name.tar.xz"
+        mkdir -p "$fonts/$name"
+        tar -xJf "$tmp/$name.tar.xz" -C "$fonts/$name"
+    done
+    if has_font "Fira Sans"; then # text of the panels, GTK apps
+        echo "ok      Fira Sans"
+    else
+        mkdir -p "$tmp/FiraSans" "$fonts/FiraSans"
+        for style in Regular Italic Medium SemiBold Bold; do
+            download "https://github.com/google/fonts/raw/main/ofl/firasans/FiraSans-$style.ttf" "$tmp/FiraSans/FiraSans-$style.ttf"
+        done
+        mv "$tmp"/FiraSans/*.ttf "$fonts/FiraSans/"
+    fi
+    fc-cache -f
+
+    echo ":: Icons"
+    if [ -d "$icons/kora" ] || [ -d /usr/share/icons/kora ]; then
+        echo "ok      kora"
+    else
+        download "https://github.com/bikass/kora/archive/refs/heads/master.tar.gz" "$tmp/kora.tar.gz"
+        tar -xzf "$tmp/kora.tar.gz" -C "$tmp"
+        mkdir -p "$icons"
+        mv "$tmp/kora-master/kora" "$icons/kora"
+    fi
+}
+
+# --------------------------------------------------------------- Links
 
 link() {
     local source="$root/$1" target="$2"
@@ -20,21 +93,40 @@ link() {
     echo "linked  $target"
 }
 
-link hyprland.lua "$HOME/.config/hypr/hyprland.lua"
-link panels "$HOME/.config/panels"
-# Puts the config menu in the launcher
-link panels/config/dotrice-settings.desktop "$HOME/.local/share/applications/dotrice-settings.desktop"
-# Terminal
-link kitty/kitty.conf "$HOME/.config/kitty/kitty.conf"
-# GTK apps. Nautilus keeps its bookmarks in the gtk-3.0 folder, they are not in the repo.
-for v in 3 4; do
-    link gtk/gtk.css "$HOME/.config/gtk-$v.0/gtk.css"
-    link "gtk/settings-$v.ini" "$HOME/.config/gtk-$v.0/settings.ini"
-done
-# Lock screen, and what happens after some inactivity
-link hyprland/session/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
-link hyprland/session/hypridle.conf "$HOME/.config/hypr/hypridle.conf"
-# Night light
-link panels/control-center/hyprsunset.conf "$HOME/.config/hypr/hyprsunset.conf"
-# Qt apps (VLC...)
-link qt/qt6ct.conf "$HOME/.config/qt6ct/qt6ct.conf"
+create_links() {
+    echo ":: Links"
+    link hyprland.lua "$HOME/.config/hypr/hyprland.lua"
+    link panels "$HOME/.config/panels"
+    # Puts the config menu in the launcher
+    link panels/config/dotrice-settings.desktop "$HOME/.local/share/applications/dotrice-settings.desktop"
+    # Terminal
+    link kitty/kitty.conf "$HOME/.config/kitty/kitty.conf"
+    # GTK apps. Nautilus keeps its bookmarks in the gtk-3.0 folder, they are not in the repo.
+    for v in 3 4; do
+        link gtk/gtk.css "$HOME/.config/gtk-$v.0/gtk.css"
+        link "gtk/settings-$v.ini" "$HOME/.config/gtk-$v.0/settings.ini"
+    done
+    # Lock screen, and what happens after some inactivity
+    link hyprland/session/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
+    link hyprland/session/hypridle.conf "$HOME/.config/hypr/hypridle.conf"
+    # Night light
+    link panels/control-center/hyprsunset.conf "$HOME/.config/hypr/hyprsunset.conf"
+    # Qt apps (VLC...)
+    link qt/qt6ct.conf "$HOME/.config/qt6ct/qt6ct.conf"
+}
+
+# ----------------------------------------------------------------- Run
+
+case "${1:-all}" in
+    all)
+        install_programs
+        install_fonts_and_icons
+        mkdir -p "$HOME/Pictures/Wallpapers" # the images shown by the wallpaper panel
+        create_links
+        echo
+        echo "Done. Put images in ~/Pictures/Wallpapers, log out, choose \"Hyprland (uwsm-managed)\","
+        echo "then SUPER + W to choose the wallpaper."
+        ;;
+    links) create_links ;;
+    *) echo "usage: install.sh [links]" >&2; exit 2 ;;
+esac

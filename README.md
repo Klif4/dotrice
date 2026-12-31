@@ -22,5 +22,25 @@ To add a panel: its folder, then one line in `panels/shell.qml` and one in `pane
 
 ## Install
 
-`./install.sh`, then log out and back in. `~/.config/hypr` then only holds links to this repo.
+On a new Fedora:
+
+```bash
+sudo dnf install git
+git clone https://github.com/Klif4/dotrice.git ~/.config/dotrice
+~/.config/dotrice/install.sh
+```
+
+It installs the programs (from Fedora and two COPR repositories), the fonts and the icons, creates
+`~/Pictures/Wallpapers`, then the links to this repo. It can be run again; `install.sh links` only makes the links.
+
+Then:
+
+1. Put images in `~/Pictures/Wallpapers`
+2. Log out, choose "Hyprland (uwsm-managed)" on the login screen
+3. `SUPER + W` to choose the wallpaper
+
 The repo has to be in `~/.config/dotrice`: the scripts use this path.
+
+To adapt to the computer: the laptop screen in `hyprland/screens/screens.lua`, the keyboard layout in
+`hyprland/input/input.lua`. The keyboard lights are for a Logitech G915 with Solaar, the notes and vaults for
+Obsidian in `~/Work/Obsidian`, the usage panel for Claude Code: none of them is installed here.
