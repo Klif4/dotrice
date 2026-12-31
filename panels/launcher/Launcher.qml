@@ -119,7 +119,7 @@ Scope {
         // Drops the placeholders for files / links (%U, %f...)
         let command = app.command.filter(x => !/^%[a-zA-Z]$/.test(x));
         if (app.runInTerminal)
-            command = ["sh", "-c", 'exec $(cat ~/.config/ml4w/settings/terminal.sh) -e "$@"', "sh", ...command];
+            command = ["kitty", "-e", ...command];
         Quickshell.execDetached({
             command: command,
             workingDirectory: app.workingDirectory || Quickshell.env("HOME")

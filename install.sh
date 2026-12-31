@@ -26,3 +26,6 @@ link panels "$HOME/.config/panels"
 link panels/notifications/swaync-client "$HOME/.local/bin/swaync-client"
 # Puts the config menu in the launcher
 link panels/config/hypr-custom-settings.desktop "$HOME/.local/share/applications/hypr-custom-settings.desktop"
+# Kitty: ML4W links the whole folder to its own, make it a real one first
+[ -L "$HOME/.config/kitty" ] && rm "$HOME/.config/kitty"
+link kitty/kitty.conf "$HOME/.config/kitty/kitty.conf"

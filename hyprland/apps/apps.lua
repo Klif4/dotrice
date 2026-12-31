@@ -20,7 +20,7 @@ hl.bind(
 -- SUPER + SPACE: terminal
 hl.bind(
     mainMod .. " + SPACE",
-    hl.dsp.exec_cmd("~/.config/ml4w/settings/terminal.sh"),
+    hl.dsp.exec_cmd("kitty"),
     { description = "Open the terminal" }
 )
 

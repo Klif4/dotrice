@@ -3,7 +3,7 @@
 //   quickshell -p ~/.config/panels ipc call config toggle
 //
 // The list is read from the files each time it opens. To add a setting, write a
-// comment just above its lines, in any .lua, .qml, .py or .sh file of hypr-custom:
+// comment just above its lines, in any .lua, .qml, .py, .sh or .conf file of hypr-custom:
 // two dashes, two slashes or a #, then "@config Group: Title".
 //
 // Keys: type = search, Up/Down/PageUp/PageDown = move, Enter = edit,
@@ -23,7 +23,7 @@ Scope {
     readonly property int maxListHeight: 680
     readonly property int rowHeight: 36
     // Groups in this order; the others come next
-    readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Panel style", "Panels", "Shortcuts", "System"]
+    readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Terminal", "Panel style", "Panels", "Shortcuts", "System"]
 
     readonly property string folder: Quickshell.env("HOME") + "/.config/hypr-custom/"
 
@@ -100,7 +100,7 @@ Scope {
             return;
         close();
         Quickshell.execDetached({
-            command: ["sh", "-c", 'exec $(cat ~/.config/ml4w/settings/terminal.sh) -e "$@"', "sh",
+            command: ["kitty", "-e",
                 folder + "panels/config/edit.sh", folder + entry.file, String(entry.line)],
             workingDirectory: folder
         });
@@ -109,7 +109,7 @@ Scope {
     Process {
         id: finder
         workingDirectory: root.folder
-        command: ["grep", "-rnE", "--include=*.lua", "--include=*.qml", "--include=*.py", "--include=*.sh",
+        command: ["grep", "-rnE", "--include=*.lua", "--include=*.qml", "--include=*.py", "--include=*.sh", "--include=*.conf",
             "^\\s*(--|//|#) @config [^:]+: .+", "."]
         stdout: StdioCollector {
             onStreamFinished: {
