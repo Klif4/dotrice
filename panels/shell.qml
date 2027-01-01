@@ -1,7 +1,7 @@
 // All the panels, in one program. Started by hyprland.lua:
-//   quickshell -p ~/.config/dotrice/panels
+//   quickshell -p ~/.config/hypr-custom-rice/panels
 // Open or close one (control-center | clipboard | screenshot | launcher | wallpaper | notifications | workspaces | pomodoro | note | shortcuts | usage | system | config):
-//   quickshell -p ~/.config/dotrice/panels ipc call launcher toggle
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call launcher toggle
 //
 // One folder per panel: its .qml, its commands, and a .lua with its shortcut and rules.
 // shared/           used by every panel

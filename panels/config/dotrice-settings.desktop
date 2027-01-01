@@ -2,7 +2,7 @@
 Type=Application
 Name=Hypr Settings
 Comment=Open the config of dotrice at the right line
-Exec=sh -c "exec quickshell -p ~/.config/dotrice/panels ipc call config open"
+Exec=sh -c "exec quickshell -p ~/.config/hypr-custom-rice/panels ipc call config open"
 Terminal=false
 Icon=preferences-system
 Categories=Settings;

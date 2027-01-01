@@ -1,7 +1,7 @@
 -- SUPER + TAB: windows of the current workspace, TAB again with SUPER still held: all the
 -- workspaces (Workspaces.qml). Once SUPER is released, SUPER + TAB closes the view.
 -- The layout per screen is read from Hyprland: see place_workspaces() in hyprland/screens/screens.lua.
-local panel = "quickshell -p ~/.config/dotrice/panels ipc call workspaces "
+local panel = "quickshell -p ~/.config/hypr-custom-rice/panels ipc call workspaces "
 local again = false -- TAB already pressed since SUPER is down
 hl.bind(mainMod .. " + Tab", function()
     hl.dispatch(hl.dsp.exec_cmd(panel .. (again and "next" or "toggle")))

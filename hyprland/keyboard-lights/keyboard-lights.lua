@@ -1,7 +1,7 @@
 -- Logitech G915: while SUPER is held, the shortcut keys take their color and the
 -- white keys dim. The colors are at the top of keyboard-lights.py.
 
-local script = os.getenv("HOME") .. "/.config/dotrice/hyprland/keyboard-lights/keyboard-lights.py"
+local script = os.getenv("HOME") .. "/.config/hypr-custom-rice/hyprland/keyboard-lights/keyboard-lights.py"
 
 -- 1<> never blocks, even if the program is not running
 local function send(state)

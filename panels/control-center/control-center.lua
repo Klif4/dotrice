@@ -1,7 +1,7 @@
 -- SUPER + A: control center, Wi-Fi / sound / microphone (ControlCenter.qml)
 hl.bind(
     mainMod .. " + A",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call control-center toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/hypr-custom-rice/panels ipc call control-center toggle"),
     { description = "Open the control center (Wi-Fi / output / microphone)" }
 )
 

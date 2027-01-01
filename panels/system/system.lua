@@ -1,7 +1,7 @@
 -- SUPER + M: system monitor (SystemMonitor.qml)
 hl.bind(
     mainMod .. " + M",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call system toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/hypr-custom-rice/panels ipc call system toggle"),
     { description = "Open the system monitor" }
 )
 

@@ -1,6 +1,6 @@
 // Keyboard shortcuts (SUPER + CTRL + K). Slides down at the top center of the active screen.
 // Toggle:
-//   quickshell -p ~/.config/dotrice/panels ipc call shortcuts toggle
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call shortcuts toggle
 //
 // Read from Hyprland each time it opens: a new shortcut shows up by itself,
 // named after its "description" in the config.

@@ -100,14 +100,14 @@ end, { description = "Quit active window and all open instances" })
 -- SUPER + CTRL + Q: close all windows of the workspace except the focused one
 hl.bind(
     mainMod .. " + CTRL + Q",
-    hl.dsp.exec_cmd("~/.config/dotrice/hyprland/windows/kill-workspace.sh --others"),
+    hl.dsp.exec_cmd("~/.config/hypr-custom-rice/hyprland/windows/kill-workspace.sh --others"),
     { description = "Close all windows in workspace except focused" }
 )
 
 -- SUPER + CTRL + SHIFT + Q: close all windows of the workspace
 hl.bind(
     mainMod .. " + CTRL + SHIFT + Q",
-    hl.dsp.exec_cmd("~/.config/dotrice/hyprland/windows/kill-workspace.sh --all"),
+    hl.dsp.exec_cmd("~/.config/hypr-custom-rice/hyprland/windows/kill-workspace.sh --all"),
     { description = "Close all windows in workspace" }
 )
 

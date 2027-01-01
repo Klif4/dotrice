@@ -1,7 +1,7 @@
 -- SUPER + V: clipboard history (Clipboard.qml)
 hl.bind(
     mainMod .. " + V",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call clipboard toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/hypr-custom-rice/panels ipc call clipboard toggle"),
     { description = "Open clipboard manager" }
 )
 

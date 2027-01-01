@@ -1,8 +1,8 @@
 // Pomodoro timer (SUPER + P). Slides down at the top center of the active screen.
 // Toggle, start or pause without opening it, print where it is:
-//   quickshell -p ~/.config/dotrice/panels ipc call pomodoro toggle
-//   quickshell -p ~/.config/dotrice/panels ipc call pomodoro playPause
-//   quickshell -p ~/.config/dotrice/panels ipc call pomodoro status
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call pomodoro toggle
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call pomodoro playPause
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call pomodoro status
 //
 // It keeps running while the panel is closed. At the end of a focus the break
 // starts by itself; the next focus waits for you.

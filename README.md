@@ -1,4 +1,4 @@
-# dotrice
+# hypr-custom-rice
 
 My Hyprland desktop, organised by domain.
 
@@ -27,8 +27,8 @@ On a new Fedora:
 
 ```bash
 sudo dnf install git
-git clone https://github.com/Klif4/dotrice.git ~/.config/dotrice
-~/.config/dotrice/install.sh
+git clone https://github.com/Klif4/hypr-custom-rice.git ~/.config/hypr-custom-rice
+~/.config/hypr-custom-rice/install.sh
 ```
 
 It installs the programs (from Fedora and two COPR repositories), the fonts and the icons, puts a first
@@ -37,7 +37,7 @@ wallpaper in `~/Pictures/Wallpapers`, then makes the links to this repo. It can 
 Then log out and choose "Hyprland (uwsm-managed)" on the login screen. `SUPER + W` changes the wallpaper:
 put your images in `~/Pictures/Wallpapers`.
 
-The repo has to be in `~/.config/dotrice`: the scripts use this path.
+The repo has to be in `~/.config/hypr-custom-rice`: the scripts use this path.
 
 To adapt to the computer: the laptop screen in `hyprland/screens/screens.lua`, the keyboard layout in
 `hyprland/input/input.lua`. The keyboard lights are for a Logitech G915 with Solaar, the notes and vaults for

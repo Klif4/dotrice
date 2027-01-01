@@ -17,7 +17,7 @@ local function load_domain(name, path)
 end
 
 local function hyprland(domain)
-    load_domain(domain, home .. "/.config/dotrice/hyprland/" .. domain .. "/" .. domain .. ".lua")
+    load_domain(domain, home .. "/.config/hypr-custom-rice/hyprland/" .. domain .. "/" .. domain .. ".lua")
 end
 
 -- Loaded domains
@@ -36,4 +36,4 @@ hyprland("session")
 hyprland("startup")
 
 -- Quickshell panels: their shortcuts, layer rules and startup
-load_domain("panels", home .. "/.config/dotrice/panels/hyprland.lua")
+load_domain("panels", home .. "/.config/hypr-custom-rice/panels/hyprland.lua")

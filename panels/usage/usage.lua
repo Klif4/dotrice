@@ -1,7 +1,7 @@
 -- SUPER + U: Claude usage (Usage.qml)
 hl.bind(
     mainMod .. " + U",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call usage toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/hypr-custom-rice/panels ipc call usage toggle"),
     { description = "Open Claude usage" }
 )
 

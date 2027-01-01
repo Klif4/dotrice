@@ -1,6 +1,6 @@
 // Config menu ("Hypr Settings" in the launcher). Slides down at the top center of the
 // active screen. Choosing a setting opens its file in nvim, at the right line (edit.sh).
-//   quickshell -p ~/.config/dotrice/panels ipc call config toggle
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call config toggle
 //
 // The list is read from the files each time it opens. To add a setting, write a
 // comment just above its lines, in any .lua, .qml, .py, .sh, .conf, .ini or .css file:
@@ -24,7 +24,7 @@ Scope {
     // Groups in this order; the others come next
     readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Lock screen", "Terminal", "Panel style", "Panels"]
 
-    readonly property string folder: Quickshell.env("HOME") + "/.config/dotrice/"
+    readonly property string folder: Quickshell.env("HOME") + "/.config/hypr-custom-rice/"
 
     property bool shown: false
     property var entries: [] // {group, title, file, line, search}

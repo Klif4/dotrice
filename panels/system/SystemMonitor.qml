@@ -1,6 +1,6 @@
 // System monitor (SUPER + M): temperatures, internet speed test, load, top applications.
 // Slides in from the right edge of the active screen. Command:
-//   quickshell -p ~/.config/dotrice/panels ipc call system toggle
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call system toggle
 //
 // The numbers come from system.py, which only runs while the panel is open.
 // The speed test (speedtest.py) only runs after a click on Launch.

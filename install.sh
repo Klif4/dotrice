@@ -7,7 +7,7 @@
 # An existing file is never overwritten: it is renamed to <name>.before-dotrice.
 # An existing link is simply replaced.
 set -euo pipefail
-root="$HOME/.config/dotrice"
+root="$HOME/.config/hypr-custom-rice"
 [ -f "$root/install.sh" ] || { echo "stop: this repo has to be in $root" >&2; exit 1; }
 
 # ------------------------------------------------------------- Programs

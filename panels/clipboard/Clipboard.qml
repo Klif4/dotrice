@@ -1,7 +1,7 @@
 // Clipboard history (SUPER + V), on top of cliphist. Slides down from the top
 // right of the active screen.
 // Toggle:
-//   quickshell -p ~/.config/dotrice/panels ipc call clipboard toggle
+//   quickshell -p ~/.config/hypr-custom-rice/panels ipc call clipboard toggle
 //
 // Keys: type = search, Up/Down/PageUp/PageDown = move, Enter = copy,
 //       Shift+Delete = remove from the history, Esc = clear search, then close

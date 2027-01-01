@@ -1,7 +1,7 @@
 -- SUPER + P: Pomodoro timer (Pomodoro.qml)
 hl.bind(
     mainMod .. " + P",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call pomodoro toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/hypr-custom-rice/panels ipc call pomodoro toggle"),
     { description = "Open the Pomodoro timer" }
 )
 
