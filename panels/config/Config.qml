@@ -1,6 +1,6 @@
 // Config menu ("Hypr Settings" in the launcher). Slides down at the top center of the
 // active screen. Choosing a setting opens its file in nvim, at the right line (edit.sh).
-//   quickshell -p ~/.config/panels ipc call config toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call config toggle
 //
 // The list is read from the files each time it opens. To add a setting, write a
 // comment just above its lines, in any .lua, .qml, .py, .sh, .conf, .ini or .css file:

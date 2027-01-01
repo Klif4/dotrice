@@ -4,7 +4,7 @@
 // A card then confirms it and follows the sync of the vault with GitHub
 // (note-sync.sh); the panel closes once done. Closing it earlier does not stop
 // the sync.
-//   quickshell -p ~/.config/panels ipc call note toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call note toggle
 //
 // Keys: Enter = from the title to the text, then save, Shift + Enter = new line,
 //       Tab / Shift + Tab = text / title, Esc = close (the note is kept for the

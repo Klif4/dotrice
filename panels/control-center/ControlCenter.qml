@@ -1,8 +1,8 @@
 // Control center (SUPER + A): Wi-Fi, Bluetooth, night light, output, microphone, power,
 // system updates, media player.
 // Slides down from the top right of the active screen. Commands:
-//   quickshell -p ~/.config/panels ipc call control-center toggle
-//   quickshell -p ~/.config/panels ipc call control-center goTo wifi|bluetooth|sink|source|home
+//   quickshell -p ~/.config/dotrice/panels ipc call control-center toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call control-center goTo wifi|bluetooth|sink|source|home
 //
 // Keys, home:  arrows = move, Enter = open, +/- = volume, M = mute
 //              on the player: Enter = play / pause, Left/Right = previous / next

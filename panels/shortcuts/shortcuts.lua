@@ -1,7 +1,7 @@
 -- SUPER + CTRL + K: list of all the shortcuts (Shortcuts.qml)
 hl.bind(
     mainMod .. " + CTRL + K",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call shortcuts toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call shortcuts toggle"),
     { description = "Show all shortcuts" }
 )
 

@@ -1,7 +1,7 @@
 -- SUPER + N: quick note, saved in the inbox of the Obsidian vault (Note.qml)
 hl.bind(
     mainMod .. " + N",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call note toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call note toggle"),
     { description = "Write a quick note" }
 )
 

@@ -1,7 +1,7 @@
 -- SUPER + H: config menu (Config.qml), also "Hypr Settings" in the launcher
 hl.bind(
     mainMod .. " + H",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call config toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call config toggle"),
     { description = "Open Hypr Settings" }
 )
 

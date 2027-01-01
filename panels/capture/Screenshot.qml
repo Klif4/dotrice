@@ -1,7 +1,7 @@
 // Screenshot panel (SUPER + PRINT), on top of grimblast. Slides down from the
 // top center of the active screen.
 // Toggle (also cancels a countdown):
-//   quickshell -p ~/.config/panels ipc call screenshot toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call screenshot toggle
 //
 // Keys: Up/Down = change row, Left/Right = change option,
 //       Enter = take the screenshot, Esc = close

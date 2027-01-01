@@ -1,8 +1,8 @@
 // View of the workspaces (SUPER + TAB), windows shown live, in two levels:
 //   1. the current workspace, on the active screen: all its windows, even those off the screen
 //   2. all the workspaces, one panel per screen: TAB again with SUPER still held
-//   quickshell -p ~/.config/panels ipc call workspaces toggle   (open level 1 / close)
-//   quickshell -p ~/.config/panels ipc call workspaces next     (go to the other level)
+//   quickshell -p ~/.config/dotrice/panels ipc call workspaces toggle   (open level 1 / close)
+//   quickshell -p ~/.config/dotrice/panels ipc call workspaces next     (go to the other level)
 //
 // "zoom" goes from 0 (level 1) to 1 (level 2): sizes and places all follow it.
 //

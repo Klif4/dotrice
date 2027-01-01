@@ -36,4 +36,4 @@ hyprland("session")
 hyprland("startup")
 
 -- Quickshell panels: their shortcuts, layer rules and startup
-load_domain("panels", home .. "/.config/panels/hyprland.lua")
+load_domain("panels", home .. "/.config/dotrice/panels/hyprland.lua")

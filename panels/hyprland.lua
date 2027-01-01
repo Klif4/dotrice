@@ -1,7 +1,7 @@
 -- Hyprland side of the panels: loads the shortcuts and rules of each one, and starts them.
 -- Loaded by ../hyprland.lua. After a change here: hyprctl reload
 
-local root = os.getenv("HOME") .. "/.config/panels/"
+local root = os.getenv("HOME") .. "/.config/dotrice/panels/"
 
 -- Each panel loads on its own: an error in one does not block the others.
 for _, name in ipairs({
@@ -39,5 +39,5 @@ hl.layer_rule({
 
 -- Start of the panels
 hl.on("hyprland.start", function()
-    hl.exec_cmd("quickshell -p ~/.config/panels")
+    hl.exec_cmd("quickshell -p ~/.config/dotrice/panels")
 end)

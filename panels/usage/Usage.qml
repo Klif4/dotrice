@@ -1,7 +1,7 @@
 // Claude usage (SUPER + U): session and week limits, recent activity.
 // Slides down from the top right of the active screen. Commands:
-//   quickshell -p ~/.config/panels ipc call usage toggle
-//   quickshell -p ~/.config/panels ipc call usage refresh
+//   quickshell -p ~/.config/dotrice/panels ipc call usage toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call usage refresh
 //
 // The numbers come from /usage in Claude Code (usage.sh), read again at
 // each opening and every minute while the panel is open.

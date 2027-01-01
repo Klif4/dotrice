@@ -1,7 +1,7 @@
 -- SUPER + W: wallpaper selector (Wallpapers.qml)
 hl.bind(
     mainMod .. " + W",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call wallpaper toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call wallpaper toggle"),
     { description = "Open wallpaper selector" }
 )
 

@@ -1,7 +1,7 @@
 // Wallpaper selector (SUPER + W). Slides down from the top center of the
 // active screen.
 // Toggle:
-//   quickshell -p ~/.config/panels ipc call wallpaper toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call wallpaper toggle
 //
 // Keys: arrows = move, Enter = apply (the panel stays open),
 //       Up from the first row = options and buttons, Esc = back / close

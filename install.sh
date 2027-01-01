@@ -111,7 +111,6 @@ link() {
 create_links() {
     echo ":: Links"
     link hyprland.lua "$HOME/.config/hypr/hyprland.lua"
-    link panels "$HOME/.config/panels"
     # Puts the config menu in the launcher
     link panels/config/dotrice-settings.desktop "$HOME/.local/share/applications/dotrice-settings.desktop"
     # Terminal

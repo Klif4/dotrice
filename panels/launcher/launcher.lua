@@ -1,7 +1,7 @@
 -- SUPER + CTRL + ENTER: application launcher (Launcher.qml)
 hl.bind(
     mainMod .. " + CTRL + RETURN",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call launcher toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call launcher toggle"),
     { description = "Open application launcher" }
 )
 

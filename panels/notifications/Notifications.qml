@@ -1,7 +1,7 @@
 // Notifications: popups at the top right, and the list of
 // past ones (SUPER + N, or the tile of the control center). Commands:
-//   quickshell -p ~/.config/panels ipc call notifications toggle
-//   quickshell -p ~/.config/panels ipc call notifications dnd
+//   quickshell -p ~/.config/dotrice/panels ipc call notifications toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call notifications dnd
 //
 // Popup: click = open, cross or right click = remove, mouse over it = stays
 // List:  Up/Down = move, Enter = open, Delete = remove, Esc = close

@@ -1,14 +1,14 @@
 -- PRINT SCREEN: select an area right away, copied to the clipboard (no panel, no delay, no file)
 hl.bind(
     "PRINT",
-    hl.dsp.exec_cmd("~/.config/panels/capture/shot.sh take area copy"),
+    hl.dsp.exec_cmd("~/.config/dotrice/panels/capture/shot.sh take area copy"),
     { description = "Copy a selected area" }
 )
 
 -- SUPER + PRINT SCREEN: screenshot panel (Screenshot.qml)
 hl.bind(
     mainMod .. " + PRINT",
-    hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call screenshot toggle"),
+    hl.dsp.exec_cmd("quickshell -p ~/.config/dotrice/panels ipc call screenshot toggle"),
     { description = "Open the screenshot panel" }
 )
 

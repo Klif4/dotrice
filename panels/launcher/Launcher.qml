@@ -1,7 +1,7 @@
 // Application launcher (SUPER + CTRL + RETURN). Slides down to the middle
 // of the active screen: search on the left, applications on the right.
 // Toggle:
-//   quickshell -p ~/.config/panels ipc call launcher toggle
+//   quickshell -p ~/.config/dotrice/panels ipc call launcher toggle
 //
 // Last opened first (from this launcher), then alphabetical order; when
 // searching, the closest names come first.
