@@ -9,6 +9,7 @@ nvim "+$line" "+normal! zz" -- "$file"
 
 case $file in
 *.lua) hyprctl reload >/dev/null ;;
+*/gtk/settings.ini) "${file%/*}/apply.sh" >/dev/null ;;
 */keyboard-lights.py)
     pkill -f "/keyboard-lights\.py$"
     sleep 0.3 # it releases its lock

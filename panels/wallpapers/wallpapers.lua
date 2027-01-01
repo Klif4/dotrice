@@ -1,5 +1,4 @@
 -- SUPER + W: wallpaper selector (Wallpapers.qml)
--- @config Shortcuts: Wallpapers
 hl.bind(
     mainMod .. " + W",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call wallpaper toggle"),

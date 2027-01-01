@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Gives settings-3.ini to the apps that read gsettings instead (GTK 4, Flatpak...),
+# Gives settings.ini to the apps that read gsettings instead (GTK 4, Flatpak...),
 # and its mouse pointer to Hyprland. Runs at login.
 
-file="$(dirname "$(readlink -f "$0")")/settings-3.ini"
+file="$(dirname "$(readlink -f "$0")")/settings.ini"
 get() { sed -n "s/^$1=//p" "$file"; }
 set_to() { [[ -n $2 ]] && gsettings set org.gnome.desktop.interface "$1" "$2"; }
 

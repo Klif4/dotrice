@@ -4,12 +4,10 @@
 
 hl.config({
     general = {
-        -- @config Appearance: Gaps
+        -- @config Appearance: Gaps, borders and corners
         gaps_in     = 6,
         gaps_out    = 12,
-        -- @config Appearance: Border thickness
         border_size = 3,
-        -- @config Appearance: Border colors
         col = {
             -- light gradient all the way around: the frame stays readable everywhere
             active_border   = { colors = { "rgba(c0c6d5ff)", "rgba(bdc7dcff)" }, angle = 45 },
@@ -18,13 +16,11 @@ hl.config({
         },
     },
     decoration = {
-        -- @config Appearance: Rounded corners
         rounding = 0,
-        -- @config Appearance: Window opacity
+        -- @config Appearance: Inactive windows, opacity and dimming
         active_opacity     = 1.0,
         inactive_opacity   = 0.9,
         fullscreen_opacity = 1.0,
-        -- @config Appearance: Darken inactive windows
         -- inactive windows fade slightly
         dim_inactive = true,
         dim_strength = 0.12,
@@ -37,7 +33,7 @@ hl.config({
             color          = "rgba(00000070)",
             color_inactive = "rgba(00000000)",
         },
-        -- @config Appearance: Blur
+        -- @config Appearance: Blur behind windows
         -- behind see-through windows. xray: shows the wallpaper, not the windows in between
         blur = {
             enabled           = true,

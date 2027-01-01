@@ -19,7 +19,6 @@ import "../shared"
 Scope {
     id: root
 
-    // @config Panels: Pomodoro
     // Settings
     readonly property int panelWidth: 420
     readonly property int ringSize: 240

@@ -1,5 +1,4 @@
 -- SUPER + A: control center, Wi-Fi / sound / microphone (ControlCenter.qml)
--- @config Shortcuts: Control center
 hl.bind(
     mainMod .. " + A",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call control-center toggle"),

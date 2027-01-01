@@ -1,5 +1,4 @@
 -- SUPER + M: system monitor (SystemMonitor.qml)
--- @config Shortcuts: System monitor
 hl.bind(
     mainMod .. " + M",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call system toggle"),

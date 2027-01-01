@@ -1,5 +1,4 @@
 -- SUPER + V: clipboard history (Clipboard.qml)
--- @config Shortcuts: Clipboard
 hl.bind(
     mainMod .. " + V",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call clipboard toggle"),

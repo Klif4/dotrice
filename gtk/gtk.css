@@ -1,7 +1,7 @@
 /* Colors of the GTK apps (Nautilus, Calculator, pavucontrol...), versions 3 and 4.
    After a change: close and reopen the app. */
 
-/* @config Appearance: GTK app colors */
+/* @config Appearance: GTK apps, colors */
 @define-color accent_color #c0c6d5;
 @define-color accent_fg_color #151c27;
 @define-color accent_bg_color #c0c6d5;

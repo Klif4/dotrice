@@ -4,7 +4,7 @@
 
 local here = os.getenv("HOME") .. "/.config/dotrice/"
 
--- @config System: Programs started at login
+-- Programs started at login
 hl.on("hyprland.start", function()
     -- Tells systemd that the session is ready: without it, no screen sharing.
     -- Then the password window of the apps that need admin rights.

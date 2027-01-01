@@ -1,5 +1,4 @@
 -- SUPER + CTRL + ENTER: application launcher (Launcher.qml)
--- @config Shortcuts: Launcher
 hl.bind(
     mainMod .. " + CTRL + RETURN",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call launcher toggle"),

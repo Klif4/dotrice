@@ -119,7 +119,7 @@ create_links() {
     # GTK apps. Nautilus keeps its bookmarks in the gtk-3.0 folder, they are not in the repo.
     for v in 3 4; do
         link gtk/gtk.css "$HOME/.config/gtk-$v.0/gtk.css"
-        link "gtk/settings-$v.ini" "$HOME/.config/gtk-$v.0/settings.ini"
+        link gtk/settings.ini "$HOME/.config/gtk-$v.0/settings.ini"
     done
     # Lock screen, and what happens after some inactivity
     link hyprland/session/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"

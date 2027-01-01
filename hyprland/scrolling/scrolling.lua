@@ -31,7 +31,6 @@ local function is_scrolling()
     return ws ~= nil and ws.tiled_layout == "scrolling"
 end
 
--- @config Shortcuts: Columns
 -- SUPER + J / K: narrower / wider column in scrolling, togglesplit / swapsplit otherwise
 hl.bind(mainMod .. " + J", function()
     hl.dispatch(hl.dsp.layout(is_scrolling() and "colresize -conf" or "togglesplit"))
@@ -46,9 +45,10 @@ hl.bind(mainMod .. " + X", function()
 end, { description = "Fit all columns on screen (scrolling)" })
 
 -- SUPER + horizontal wheel: previous / next column (scrolling only)
--- @config Windows: Horizontal wheel sensitivity
+-- @config Input: Mouse wheel, columns and workspaces
 local columnNotches = 2 -- notches to change column: higher = less sensitive
 local columnDelay = 50 -- ms between two columns: higher = slower
+local workspaceDelay = 300 -- ms between two workspaces (vertical wheel)
 hl.config({ binds = { scroll_event_delay = 0 } })
 -- Spring that keeps its momentum from one column to the next (windowsMove = every
 -- window move / resize).
@@ -77,14 +77,13 @@ end
 hl.bind(mainMod .. " + mouse_left", wheel_column("l"), { description = "Previous column (scrolling)" })
 hl.bind(mainMod .. " + mouse_right", wheel_column("r"), { description = "Next column (scrolling)" })
 
--- @config Shortcuts: Wheel between workspaces
--- SUPER + vertical wheel, with its own 300 ms limit, since scroll_event_delay is now 0
+-- SUPER + vertical wheel, with its own limit (workspaceDelay), since scroll_event_delay is now 0
 local wsWheelLocked = false
 local function wheel_workspace(target)
     return function()
         if wsWheelLocked then return end
         wsWheelLocked = true
-        hl.timer(function() wsWheelLocked = false end, { timeout = 300, type = "oneshot" })
+        hl.timer(function() wsWheelLocked = false end, { timeout = workspaceDelay, type = "oneshot" })
         hl.dispatch(hl.dsp.focus({ workspace = target }))
     end
 end

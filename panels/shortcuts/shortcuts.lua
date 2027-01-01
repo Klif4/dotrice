@@ -1,5 +1,4 @@
 -- SUPER + CTRL + K: list of all the shortcuts (Shortcuts.qml)
--- @config Shortcuts: Shortcuts list
 hl.bind(
     mainMod .. " + CTRL + K",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call shortcuts toggle"),

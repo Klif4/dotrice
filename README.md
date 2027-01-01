@@ -15,7 +15,8 @@ My Hyprland desktop, organised by domain.
 Not in the repo: my wallpapers (`~/Pictures/Wallpapers`), except the first one (`wallpapers/`), and the choices made in the wallpaper panel
 with the pictures of the lock screen (`~/.local/state/dotrice/wallpaper`).
 
-To add a setting to the config menu: a comment just above its lines, `-- @config Group: Title`
+The config menu only holds what is tuned by hand, by eye: no shortcuts, rules or scripts.
+To add a setting to it: a comment just above its lines, `-- @config Group: Title`
 (`//` in QML, `#` in Python, shell, `.conf` and `.ini`, `/* */` in CSS). The groups are ordered in `panels/config/Config.qml`.
 
 To add a panel: its folder, then one line in `panels/shell.qml` and one in `panels/hyprland.lua`.

@@ -1,6 +1,5 @@
 -- Animations. Moving windows (windowsMove) is in scrolling.lua.
 
--- @config Appearance: Animation curves
 hl.curve("md3_decel", { type = "bezier", points = { {0.05, 0.7}, {0.1, 1} } })
 hl.curve("md3_accel", { type = "bezier", points = { {0.3, 0}, {0.8, 0.15} } })
 hl.curve("menu_decel", { type = "bezier", points = { {0.1, 1}, {0, 1} } })

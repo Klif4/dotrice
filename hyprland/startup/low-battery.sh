@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Notifies when the battery gets low, once per level.
 
-# @config System: Low battery alerts
+# Low battery alerts
 low=20
 critical=15
 

@@ -1,7 +1,6 @@
 -- Workspaces: go to one, send a window to one, scratchpad.
 -- The wheel is in scrolling.lua, the overview (SUPER + TAB) in panels/workspaces/.
 
--- @config Shortcuts: Workspaces 1 to 10
 -- Top row of the French (AZERTY) keyboard, from 1 to 0
 local keys = {
     "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",
@@ -19,7 +18,6 @@ for i, key in ipairs(keys) do
     )
 end
 
--- @config Shortcuts: Scratchpad
 -- SUPER + S: show / hide the scratchpad
 hl.bind(
     mainMod .. " + S",

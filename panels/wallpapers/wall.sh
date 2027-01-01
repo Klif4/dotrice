@@ -18,7 +18,7 @@ set -euo pipefail
 state="$HOME/.local/state/dotrice/wallpaper"
 mkdir -p "$state/effects"
 
-# @config Panels: Wallpaper effects
+# Wallpaper effects
 effects=(
     blackwhite blackwhite-blur blackwhite-brightness40 blackwhite-brightness60 blackwhite-brightness80
     blur1 blur1-brightness40 blur1-brightness60 blur1-brightness80 blur2

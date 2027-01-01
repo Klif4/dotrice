@@ -1,6 +1,5 @@
 -- Windows: maximize, close, and rules (tiled / floating).
 
--- @config Windows: General behavior
 hl.config({
     general = { resize_on_border = true }, -- drag a border with the mouse to resize
     dwindle = { preserve_split = true },
@@ -12,7 +11,6 @@ hl.config({
     },
 })
 
--- @config Windows: Maximize
 -- SUPER + RETURN: maximize.
 -- In scrolling, Hyprland restores the column width but not the view position (the
 -- window ends up on the left): remember where the window was, then slide it back.
@@ -58,9 +56,9 @@ local function toggle_maximize()
     hl.config({ cursor = { no_warps = noWarps } })
 end
 
+-- Windows, maximize / focus / move / resize
 hl.bind(mainMod .. " + RETURN", toggle_maximize, { description = "Toggle Maximize Window" })
 
--- @config Shortcuts: Windows, focus / move / resize
 for _, d in ipairs({
     { key = "left",  swap = "l", x = -100, y = 0,    resize = "Reduce window width" },
     { key = "right", swap = "r", x = 100,  y = 0,    resize = "Increase window width" },
@@ -89,7 +87,6 @@ end
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Move window with the mouse" })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window with the mouse" })
 
--- @config Shortcuts: Close a window
 -- SUPER + Q: close the window
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close active window" })
 
@@ -100,7 +97,6 @@ hl.bind(mainMod .. " + SHIFT + Q", function()
     if win and win.pid and win.pid > 1 then hl.exec_cmd("kill " .. math.floor(win.pid)) end
 end, { description = "Quit active window and all open instances" })
 
--- @config Shortcuts: Close the windows of a workspace
 -- SUPER + CTRL + Q: close all windows of the workspace except the focused one
 hl.bind(
     mainMod .. " + CTRL + Q",
@@ -128,7 +124,6 @@ hl.bind(
 --     { description = "Next workspace on current monitor" }
 -- )
 
--- @config Windows: Tiled instead of floating
 -- Settings windows always tiled
 local tiledApps = {
     [[org\.pulseaudio\.pavucontrol]],        -- sound
@@ -145,7 +140,6 @@ hl.window_rule({
     float = false,
 })
 
--- @config Windows: Bitwarden pop-ups
 -- Bitwarden extension pop-ups (unlock, passkey) floating instead of tiled
 -- The class contains the ID of the Bitwarden extension in Brave.
 hl.window_rule({
@@ -156,7 +150,7 @@ hl.window_rule({
     size   = "480 660",
 })
 
--- @config Windows: Video pop-out (picture-in-picture)
+-- Video pop-out (picture-in-picture)
 -- Floating, on every workspace, without taking the focus
 hl.window_rule({
     name  = "custom-picture-in-picture",
@@ -168,7 +162,7 @@ hl.window_rule({
     suppress_event    = "activate",
 })
 
--- @config Windows: Screen sharing and file choosers
+-- Screen sharing and file choosers
 hl.window_rule({
     name   = "custom-share-picker",
     match  = { class = "hyprland-share-picker" },

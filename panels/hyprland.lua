@@ -3,7 +3,6 @@
 
 local root = os.getenv("HOME") .. "/.config/panels/"
 
--- @config System: Loaded panels (shortcuts and rules)
 -- Each panel loads on its own: an error in one does not block the others.
 for _, name in ipairs({
     "control-center",
@@ -29,7 +28,6 @@ for _, name in ipairs({
     end
 end
 
--- @config Panel style: Blur behind the panels
 -- Gray background of the panels: blurs what is behind them (windows included: xray = false).
 -- ignore_alpha: no blur in the empty parts of their windows.
 hl.layer_rule({
@@ -39,7 +37,7 @@ hl.layer_rule({
     xray = true,
 })
 
--- @config System: Start of the panels
+-- Start of the panels
 hl.on("hyprland.start", function()
     hl.exec_cmd("quickshell -p ~/.config/panels")
 end)

@@ -2,7 +2,6 @@
 -- Read by Hyprland through the link ~/.config/hypr/hyprland.lua.
 -- After a change: hyprctl reload
 
--- @config Shortcuts: Main key
 -- Main key of all the shortcuts. Not local: every domain and panel uses it.
 mainMod = "SUPER"
 
@@ -21,7 +20,7 @@ local function hyprland(domain)
     load_domain(domain, home .. "/.config/dotrice/hyprland/" .. domain .. "/" .. domain .. ".lua")
 end
 
--- @config System: Loaded domains
+-- Loaded domains
 hyprland("environment")
 hyprland("apps")
 hyprland("workspaces")

@@ -29,7 +29,7 @@ import "usage"
 import "wallpapers"
 import "workspaces"
 
-// @config System: Started panels
+// Started panels
 ShellRoot {
     Notifications { id: notifications }
     ControlCenter { notifications: notifications }

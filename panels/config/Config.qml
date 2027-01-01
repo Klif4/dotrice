@@ -17,13 +17,12 @@ import "../shared"
 Scope {
     id: root
 
-    // @config Panels: Config menu
     // Settings
     readonly property int panelWidth: 680
     readonly property int maxListHeight: 680
     readonly property int rowHeight: 36
     // Groups in this order; the others come next
-    readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Lock screen", "Terminal", "Panel style", "Panels", "Shortcuts", "System"]
+    readonly property var groupOrder: ["Appearance", "Windows", "Input", "Screens", "Lock screen", "Terminal", "Panel style", "Panels"]
 
     readonly property string folder: Quickshell.env("HOME") + "/.config/dotrice/"
 

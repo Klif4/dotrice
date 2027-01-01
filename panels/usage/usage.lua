@@ -1,5 +1,4 @@
 -- SUPER + U: Claude usage (Usage.qml)
--- @config Shortcuts: Claude usage
 hl.bind(
     mainMod .. " + U",
     hl.dsp.exec_cmd("quickshell -p ~/.config/panels ipc call usage toggle"),

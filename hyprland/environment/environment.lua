@@ -1,6 +1,5 @@
 -- Environment variables, given to every app. After a change: log out and back in.
 
--- @config System: Environment variables
 -- Wayland for every kind of app
 hl.env("OZONE_PLATFORM", "wayland")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
@@ -20,7 +19,7 @@ hl.env("DESKTOP_SESSION", "Hyprland")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 
--- Mouse pointer. Same in ../../gtk/settings-3.ini and settings-4.ini
+-- Mouse pointer. Same in ../../gtk/settings.ini
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -31,7 +30,7 @@ hl.config({ xwayland = { force_zero_scaling = true } })
 
 -- Quickshell: no pop-up when the panels reload, and the icon theme of the GTK apps
 hl.env("QS_NO_RELOAD_POPUP", "1")
-local settings = io.open(os.getenv("HOME") .. "/.config/dotrice/gtk/settings-3.ini")
+local settings = io.open(os.getenv("HOME") .. "/.config/dotrice/gtk/settings.ini")
 if settings then
     local theme = settings:read("*a"):match("gtk%-icon%-theme%-name%s*=%s*([^\n]+)")
     settings:close()

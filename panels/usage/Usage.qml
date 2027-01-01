@@ -16,7 +16,6 @@ import "../shared"
 Scope {
     id: root
 
-    // @config Panels: Claude usage
     // Settings
     readonly property int panelWidth: 400
     readonly property int refreshMs: 60000 // while open

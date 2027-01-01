@@ -1,6 +1,5 @@
 -- Shortcuts that open applications.
 
--- @config Shortcuts: Applications
 -- SUPER + C: Claude Code.
 -- The actual command lives in ~/.local/share/applications/claude-code.desktop
 hl.bind(

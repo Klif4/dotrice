@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-# @config Panels: Screenshot files
+# Screenshot files
 folder="$HOME/Pictures"
 name="screenshot_$(date +%Y%m%d_%H%M%S).jpg" # .jpg or .png
 editor="swappy -f"
