@@ -2,6 +2,7 @@
 
 My Hyprland desktop, organised by domain.
 
+- `settings/`: the settings, 8 short files with a comment for each value. Start here to change something
 - `hyprland.lua`: entry point, loads every domain
 - `hyprland/<domain>/`: how the desktop behaves (shortcuts, rules, scripts)
 - `kitty/`: the terminal
@@ -9,15 +10,23 @@ My Hyprland desktop, organised by domain.
 - `qt/`: look of the Qt apps (VLC...), written by the `qt6ct` program
 - `panels/`: the Quickshell panels, one folder per panel (`.qml`, commands, `.lua` for its shortcut)
 - `panels/shared/`: look and window shared by all the panels
-- `panels/config/`: the config menu, "Hypr Settings" in the launcher: opens a setting in nvim, at the right line
+- `panels/config/`: the settings menu (`SUPER + H`, "Hypr Settings" in the launcher): opens a file of `settings/` in nvim
 - `install.sh`: creates the links
 
 Not in the repo: my wallpapers (`~/Pictures/Wallpapers`), except the first one (`wallpapers/`), and the choices made in the wallpaper panel
-with the pictures of the lock screen (`~/.local/state/dotrice/wallpaper`).
+with the pictures of the lock screen (`~/.local/state/hypr-custom-rice/wallpaper`).
 
-The config menu only holds what is tuned by hand, by eye: no shortcuts, rules or scripts.
-To add a setting to it: a comment just above its lines, `-- @config Group: Title`
-(`//` in QML, `#` in Python, shell, `.conf` and `.ini`, `/* */` in CSS). The groups are ordered in `panels/config/Config.qml`.
+## Settings
+
+`settings/apply.py` checks the files of `settings/`, then gives the values to every program: Hyprland, the panels,
+kitty, the lock screen... The panels run it as soon as a file is saved. A wrong value: a notification says which one, nothing changes.
+It writes in `~/.local/state/hypr-custom-rice/settings`: never edit these files.
+
+`kitty.conf`, `gtk.css`, `hyprlock.conf`, `hypridle.conf` and `hyprsunset.conf` are templates: `{{name}}` is replaced
+by the setting. After a change in one of them, run `settings/apply.py` too.
+
+To add a setting: its line in a `.conf`, its line in `RULES` (`apply.py`), then use it: `settings.name` in Lua,
+`Style.settings.name` in the panels, `{{name}}` in a template.
 
 To add a panel: its folder, then one line in `panels/shell.qml` and one in `panels/hyprland.lua`.
 

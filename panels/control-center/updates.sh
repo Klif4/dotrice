@@ -17,7 +17,8 @@ case "${1:-}" in
         clear
         figlet -f smslant "Updates"
         echo
-        gum confirm --selected.background="#c0c6d5" --selected.foreground="#2a313c" --prompt.foreground="#e4e2e3" \
+        read -r accent on_accent text < <(jq -r '"\(.accent) \(.on_accent) \(.text)"' ~/.local/state/hypr-custom-rice/settings/settings.json)
+        gum confirm --selected.background="$accent" --selected.foreground="$on_accent" --prompt.foreground="$text" \
             "DO YOU WANT TO START THE UPDATE NOW?" || exit 0
         echo ":: Fedora"
         sudo dnf upgrade

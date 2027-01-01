@@ -1,47 +1,43 @@
 -- Gaps, corners, borders, shadows, blur, opacity.
+-- Most values come from settings/windows.conf and settings/colors.conf.
 
 -- Active window easier to spot, without overdoing it
 
 hl.config({
     general = {
-        -- @config Appearance: Gaps, borders and corners
-        gaps_in     = 6,
-        gaps_out    = 12,
-        border_size = 3,
+        gaps_in     = settings.gap_between,
+        gaps_out    = settings.gap_edges,
+        border_size = settings.border_size,
         col = {
-            -- light gradient all the way around: the frame stays readable everywhere
-            active_border   = { colors = { "rgba(c0c6d5ff)", "rgba(bdc7dcff)" }, angle = 45 },
+            active_border   = "rgba(" .. settings.accent:sub(2) .. "ff)",
             -- inactive border almost invisible
             inactive_border = "rgba(47464855)",
         },
     },
     decoration = {
-        rounding = 0,
-        -- @config Appearance: Inactive windows, opacity and dimming
+        rounding = settings.corner_radius,
         active_opacity     = 1.0,
-        inactive_opacity   = 0.9,
+        inactive_opacity   = settings.inactive_opacity / 100,
         fullscreen_opacity = 1.0,
         -- inactive windows fade slightly
         dim_inactive = true,
-        dim_strength = 0.12,
-        -- @config Appearance: Shadow
+        dim_strength = settings.inactive_darkness / 100,
         -- only the active window has a shadow: it "floats" above the others
         shadow = {
-            enabled        = true,
-            range          = 32,
+            enabled        = settings.shadow,
+            range          = settings.shadow_size,
             render_power   = 2,
             color          = "rgba(00000070)",
             color_inactive = "rgba(00000000)",
         },
-        -- @config Appearance: Blur behind windows
-        -- behind see-through windows. xray: shows the wallpaper, not the windows in between
+        -- blur behind see-through windows. xray: shows the wallpaper, not the windows in between
         blur = {
-            enabled           = true,
-            size              = 4,
+            enabled           = settings.blur,
+            size              = settings.blur_strength,
             passes            = 4,
             new_optimizations = true,
             ignore_opacity    = true,
-            xray              = true,
+            xray              = settings.xray,
             vibrancy          = 0.1696,
         },
     },

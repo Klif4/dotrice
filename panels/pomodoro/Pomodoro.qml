@@ -23,7 +23,7 @@ Scope {
     readonly property int panelWidth: 420
     readonly property int ringSize: 240
     readonly property int ringWidth: 8
-    readonly property int rounds: 4 // focuses before a long break
+    readonly property int rounds: Style.settings.pomodoro_rounds // focuses before a long break
     readonly property int maxMinutes: 120
     readonly property string sound: "/usr/share/sounds/freedesktop/stereo/complete.oga"
     // Default lengths; changes made with Up/Down are remembered

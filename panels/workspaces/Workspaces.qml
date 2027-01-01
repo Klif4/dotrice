@@ -25,7 +25,6 @@ import "../shared"
 Scope {
     id: root
 
-    // @config Panels: Workspaces view
     // Settings
     readonly property int columns: 4
     readonly property int tileWidth: 372 // preview and its margins

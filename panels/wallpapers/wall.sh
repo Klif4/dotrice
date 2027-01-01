@@ -15,7 +15,7 @@ set -euo pipefail
 
 # Choices made in the panel (folder, transition, effect, current), and the pictures made
 # from the wallpaper: blurred.png (lock screen, Style.qml) and square.png (lock screen)
-state="$HOME/.local/state/dotrice/wallpaper"
+state="$HOME/.local/state/hypr-custom-rice/wallpaper"
 mkdir -p "$state/effects"
 
 # Wallpaper effects

@@ -4,7 +4,7 @@
 #   install.sh links  -> only the links
 #
 # Links: from the places Hyprland and the panels read to this folder.
-# An existing file is never overwritten: it is renamed to <name>.before-dotrice.
+# An existing file is never overwritten: it is renamed to <name>.before-hypr-custom-rice.
 # An existing link is simply replaced.
 set -euo pipefail
 root="$HOME/.config/hypr-custom-rice"
@@ -81,7 +81,7 @@ install_fonts_and_icons() {
 # The images shown by the wallpaper panel, with a first one, shown at the first login
 install_wallpaper() {
     echo ":: Wallpaper"
-    local folder="$HOME/Pictures/Wallpapers" state="$HOME/.local/state/dotrice/wallpaper"
+    local folder="$HOME/Pictures/Wallpapers" state="$HOME/.local/state/hypr-custom-rice/wallpaper"
     mkdir -p "$folder" "$state"
     if [ -s "$state/current" ]; then
         echo "ok      $(cat "$state/current")"
@@ -94,12 +94,13 @@ install_wallpaper() {
 # --------------------------------------------------------------- Links
 
 link() {
-    local source="$root/$1" target="$2"
+    local source="$1" target="$2"
+    [[ $source = /* ]] || source="$root/$source"
     [ "$(readlink "$target" || true)" = "$source" ] && { echo "ok      $target"; return; }
     if [ -L "$target" ]; then
         rm "$target"
     elif [ -e "$target" ]; then
-        local saved="$target.before-dotrice"
+        local saved="$target.before-hypr-custom-rice"
         [ -e "$saved" ] && { echo "stop: $saved already exists" >&2; exit 1; }
         mv "$target" "$saved"
     fi
@@ -110,21 +111,24 @@ link() {
 
 create_links() {
     echo ":: Links"
+    # The files made from the settings (settings/*.conf)
+    local made="$HOME/.local/state/hypr-custom-rice/settings"
+    "$root/settings/apply.py" --write
     link hyprland.lua "$HOME/.config/hypr/hyprland.lua"
     # Puts the config menu in the launcher
-    link panels/config/dotrice-settings.desktop "$HOME/.local/share/applications/dotrice-settings.desktop"
+    link panels/config/hypr-custom-rice-settings.desktop "$HOME/.local/share/applications/hypr-custom-rice-settings.desktop"
     # Terminal
-    link kitty/kitty.conf "$HOME/.config/kitty/kitty.conf"
+    link "$made/kitty.conf" "$HOME/.config/kitty/kitty.conf"
     # GTK apps. Nautilus keeps its bookmarks in the gtk-3.0 folder, they are not in the repo.
     for v in 3 4; do
-        link gtk/gtk.css "$HOME/.config/gtk-$v.0/gtk.css"
+        link "$made/gtk.css" "$HOME/.config/gtk-$v.0/gtk.css"
         link gtk/settings.ini "$HOME/.config/gtk-$v.0/settings.ini"
     done
     # Lock screen, and what happens after some inactivity
-    link hyprland/session/hyprlock.conf "$HOME/.config/hypr/hyprlock.conf"
-    link hyprland/session/hypridle.conf "$HOME/.config/hypr/hypridle.conf"
+    link "$made/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
+    link "$made/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
     # Night light
-    link panels/control-center/hyprsunset.conf "$HOME/.config/hypr/hyprsunset.conf"
+    link "$made/hyprsunset.conf" "$HOME/.config/hypr/hyprsunset.conf"
     # Qt apps (VLC...)
     link qt/qt6ct.conf "$HOME/.config/qt6ct/qt6ct.conf"
 }

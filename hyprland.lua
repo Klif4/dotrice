@@ -7,6 +7,12 @@ mainMod = "SUPER"
 
 local home = os.getenv("HOME")
 
+-- The settings of settings/*.conf, used by every domain: settings.gap_between...
+-- Written by settings/apply.py. Here only if they are not there yet (new computer).
+local written = home .. "/.local/state/hypr-custom-rice/settings/settings.lua"
+if not io.open(written) then os.execute(home .. "/.config/hypr-custom-rice/settings/apply.py --write") end
+settings = dofile(written)
+
 -- Each domain loads on its own: an error in one does not block the others.
 local function load_domain(name, path)
     local ok, err = pcall(require, path)

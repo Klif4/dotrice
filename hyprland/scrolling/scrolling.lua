@@ -1,6 +1,6 @@
 -- Scrolling layout and mouse wheel.
 
--- @config Windows: Layout and column widths
+-- Column widths: settings/windows.conf
 -- Scrolling is the default layout.
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
 -- explicit_column_widths = steps used by SUPER + J / K
@@ -10,12 +10,14 @@
 -- the default (0) skips a column when closing the first or the last one.
 -- fullscreen_on_one_column = false: a window alone keeps column_width instead of filling the screen.
 -- wrap_focus = false: stop at the first / last column instead of looping.
+local widthSteps = {}
+for i, width in ipairs(settings.width_steps) do widthSteps[i] = width / 100 end
 hl.config({
     input = { focus_on_close = 2 },
     general = { layout = "scrolling" },
     scrolling = {
-        column_width = 0.6,
-        explicit_column_widths = "0.3, 0.45, 0.6, 0.9",
+        column_width = settings.window_width / 100,
+        explicit_column_widths = table.concat(widthSteps, ", "),
         focus_fit_method = 0,
         fullscreen_on_one_column = false,
         wrap_focus = false,
@@ -39,20 +41,16 @@ hl.bind(mainMod .. " + K", function()
     hl.dispatch(hl.dsp.layout(is_scrolling() and "colresize +conf" or "swapsplit"))
 end, { description = "Swapsplit / wider column (scrolling)" })
 
--- SUPER + X: fit all columns on the screen (scrolling only)
-hl.bind(mainMod .. " + X", function()
-    if is_scrolling() then hl.dispatch(hl.dsp.layout("fit all")) end
-end, { description = "Fit all columns on screen (scrolling)" })
-
 -- SUPER + horizontal wheel: previous / next column (scrolling only)
--- @config Input: Mouse wheel, columns and workspaces
-local columnNotches = 2 -- notches to change column: higher = less sensitive
+-- Mouse wheel: settings/mouse.conf
+local columnNotches = settings.wheel_notches -- notches to change column: higher = less sensitive
 local columnDelay = 50 -- ms between two columns: higher = slower
-local workspaceDelay = 300 -- ms between two workspaces (vertical wheel)
+local workspaceDelay = settings.workspace_pause -- ms between two workspaces (vertical wheel)
 hl.config({ binds = { scroll_event_delay = 0 } })
 -- Spring that keeps its momentum from one column to the next (windowsMove = every
 -- window move / resize).
-hl.curve("slideSpring", { type = "spring", mass = 1, stiffness = 300, damping = 34.64 })
+local faster = settings.animation_speed
+hl.curve("slideSpring", { type = "spring", mass = 1, stiffness = 300 * faster ^ 2, damping = 34.64 * faster })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, spring = "slideSpring" })
 local columnWheelLocked = false
 local notches, notchDirection, notchId = 0, nil, 0

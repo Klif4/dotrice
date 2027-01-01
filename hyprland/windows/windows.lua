@@ -22,7 +22,7 @@ local function pause_border_fade()
     hl.animation({ leaf = "border", enabled = false })
     hl.timer(function()
         -- same as animations.lua
-        hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
+        hl.animation({ leaf = "border", enabled = true, speed = 10 / settings.animation_speed, bezier = "default" })
     end, { timeout = 250, type = "oneshot" })
 end
 

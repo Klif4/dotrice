@@ -1,4 +1,4 @@
-// Screenshot panel (SUPER + PRINT), on top of grimblast. Slides down from the
+// Screenshot panel (SUPER + PRINT), on top of grimblast and hyprpicker. Slides down from the
 // top center of the active screen.
 // Toggle (also cancels a countdown):
 //   quickshell -p ~/.config/hypr-custom-rice/panels ipc call screenshot toggle
@@ -21,7 +21,8 @@ Scope {
     readonly property var targets: [
         { id: "area",   text: "Selection", icon: 0xF0489 },
         { id: "output", text: "Screen",    icon: 0xF0379 },
-        { id: "screen", text: "All screens", icon: 0xF037A }
+        { id: "screen", text: "All screens", icon: 0xF037A },
+        { id: "color",  text: "Color",     icon: 0xF020A } // color picker: no action
     ]
     readonly property var actions: [
         { id: "copy", text: "Copy" },
@@ -34,6 +35,7 @@ Scope {
         { id: 20, text: "20 s" }, { id: 30, text: "30 s" }, { id: 60, text: "60 s" }
     ]
 
+    readonly property bool picksColor: targets[target].id === "color"
     property bool shown: false
     property int row: 0        // 0 = target, 1 = action, 2 = delay
     property int target: 0
@@ -63,7 +65,7 @@ Scope {
         else delay = clamp(delay, delays);
     }
     function take() {
-        if (actions[action].id === "edit" && editor.startsWith("!")) {
+        if (!picksColor && actions[action].id === "edit" && editor.startsWith("!")) {
             error = editor === "!" ? "No image editor is set" : editor.slice(1) + " is not installed: choose another action";
             return;
         }
@@ -91,8 +93,8 @@ Scope {
     Timer {
         id: shoot
         interval: Style.closeMs + 200
-        onTriggered: Quickshell.execDetached([Quickshell.shellPath("capture/shot.sh"), "take",
-            root.targets[root.target].id, root.actions[root.action].id])
+        onTriggered: Quickshell.execDetached([Quickshell.shellPath("capture/shot.sh")].concat(
+            root.picksColor ? ["color"] : ["take", root.targets[root.target].id, root.actions[root.action].id]))
     }
     Process {
         id: editorCheck
@@ -190,8 +192,8 @@ Scope {
             Keys.onPressed: event => {
                 root.error = "";
                 switch (event.key) {
-                case Qt.Key_Up: root.row = Math.max(0, root.row - 1); break;
-                case Qt.Key_Down: root.row = Math.min(2, root.row + 1); break;
+                case Qt.Key_Up: root.row = root.picksColor ? 0 : Math.max(0, root.row - 1); break;
+                case Qt.Key_Down: root.row = root.picksColor ? 2 : Math.min(2, root.row + 1); break;
                 case Qt.Key_Left: root.change(-1); break;
                 case Qt.Key_Right: root.change(1); break;
                 case Qt.Key_Return:
@@ -219,7 +221,7 @@ Scope {
                             id: tile
                             required property var modelData
                             required property int index
-                            width: (tiles.width - 16) / 3
+                            width: (tiles.width - tiles.spacing * (root.targets.length - 1)) / root.targets.length
                             height: 92
                             rowIndex: 0
                             chosen: root.target === index
@@ -246,9 +248,11 @@ Scope {
                     }
                 }
 
-                Title { text: "THEN"; topPadding: 4 }
+                Title { text: "THEN"; topPadding: 4; opacity: root.picksColor ? 0.35 : 1 }
                 Chips {
                     rowIndex: 1
+                    enabled: !root.picksColor // a color is always copied
+                    opacity: enabled ? 1 : 0.35
                     options: root.actions
                     current: root.action
                     onPicked: index => root.action = index
@@ -264,7 +268,7 @@ Scope {
                     font.pixelSize: 12
                     color: root.error ? Style.error : Style.on_surface
                     opacity: root.error ? 1 : 0.6
-                    text: root.error || "Enter: take the screenshot    Esc: close"
+                    text: root.error || (root.picksColor ? "Enter: pick a color, copied as #rrggbb" : "Enter: take the screenshot") + "    Esc: close"
                 }
             }
         }

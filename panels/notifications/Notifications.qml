@@ -20,15 +20,17 @@ import "../shared"
 Scope {
     id: root
 
-    // @config Panels: Notifications
     // Settings
     readonly property int panelWidth: 440
     readonly property int popupWidth: 380
-    readonly property int maxPopups: 4
+    readonly property int maxPopups: Style.settings.notification_max
     readonly property int maxKept: 50
     readonly property int maxListHeight: 620
     // Seconds on screen, when the app does not ask for a duration
-    readonly property var seconds: ({ low: 2, normal: 4, critical: 6 })
+    readonly property var seconds: {
+        const [low, normal, critical] = Style.settings.notification_seconds;
+        return { low, normal, critical };
+    }
 
     property bool shown: false
     property bool dnd: false // do not disturb: only critical ones pop up

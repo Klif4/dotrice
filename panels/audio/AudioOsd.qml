@@ -12,7 +12,6 @@ import "../shared"
 Scope {
     id: root
 
-    // @config Panels: Volume OSD
     // Settings
     readonly property int displayMs: 1200
     readonly property int fadeMs: 150

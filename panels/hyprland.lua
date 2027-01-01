@@ -28,13 +28,14 @@ for _, name in ipairs({
     end
 end
 
--- Gray background of the panels: blurs what is behind them (windows included: xray = false).
+-- Gray background of the panels: blurs what is behind them.
+-- xray (only the wallpaper, or the windows too): settings/panels.conf
 -- ignore_alpha: no blur in the empty parts of their windows.
 hl.layer_rule({
     match = { namespace = "^(.*-panel|control-center|app-launcher|notification-popups)$" },
     blur = true,
     ignore_alpha = 0.05,
-    xray = true,
+    xray = settings.panel_xray,
 })
 
 -- Start of the panels

@@ -7,15 +7,15 @@ hl.config({
         kb_options = "grp:alt_shift_toggle", -- ALT + SHIFT: next layout, if there are several
         numlock_by_default = true,           -- Num Lock on at session start
 
-        -- @config Input: Mouse and touchpad
+        -- Mouse and touchpad: settings/mouse.conf
         -- 2: hovering does not change the active window, a click is needed. Scrolling
         -- still goes to the hovered window. (1: hovering is enough)
-        follow_mouse = 2,
-        sensitivity  = 0, -- -1.0 to 1.0, 0 = unchanged
+        follow_mouse = settings.focus == "click" and 2 or 1,
+        sensitivity  = settings.pointer_speed,
 
         -- Touchpad
         touchpad = {
-            natural_scroll = true,
+            natural_scroll = settings.natural_scroll,
         },
     },
 })

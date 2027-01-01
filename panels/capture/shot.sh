@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Backend of the screenshot panel (shell.qml), on top of grimblast.
+# Backend of the screenshot panel (shell.qml), on top of grimblast and hyprpicker.
 #   shot.sh take area|output|screen copy|save|copysave|edit
+#   shot.sh color       -> pick a color on the screen, copied as #rrggbb
 #   shot.sh editor      -> name of the image editor, "!" in front if not installed
 
 set -euo pipefail
@@ -16,8 +17,14 @@ case "${1:-}" in
         printf '%s' "${editor%% *}"
         exit 0
         ;;
+    color)
+        color=$(hyprpicker --no-fancy --format=hex | grep -oE '#[0-9A-Fa-f]{6}' | tail -n 1) || exit 0 # cancelled
+        wl-copy -- "$color"
+        notify-send "Color copied" "$color"
+        exit 0
+        ;;
     take) ;;
-    *) echo "usage: shot.sh take TARGET ACTION | editor" >&2; exit 2 ;;
+    *) echo "usage: shot.sh take TARGET ACTION | color | editor" >&2; exit 2 ;;
 esac
 
 target=${2:-} action=${3:-}

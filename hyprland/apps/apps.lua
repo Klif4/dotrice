@@ -1,4 +1,4 @@
--- Shortcuts that open applications.
+-- Shortcuts that open applications. The terminal, browser and file manager: settings/apps.conf
 
 -- SUPER + C: Claude Code.
 -- The actual command lives in ~/.local/share/applications/claude-code.desktop
@@ -19,20 +19,20 @@ hl.bind(
 -- SUPER + SPACE: terminal
 hl.bind(
     mainMod .. " + SPACE",
-    hl.dsp.exec_cmd("kitty"),
+    hl.dsp.exec_cmd(settings.terminal),
     { description = "Open the terminal" }
 )
 
 -- SUPER + B: browser
 hl.bind(
     mainMod .. " + B",
-    hl.dsp.exec_cmd("brave-browser"),
+    hl.dsp.exec_cmd(settings.browser),
     { description = "Open the browser" }
 )
 
 -- SUPER + E: file manager
 hl.bind(
     mainMod .. " + E",
-    hl.dsp.exec_cmd("nautilus --new-window"),
+    hl.dsp.exec_cmd(settings.file_manager),
     { description = "Open the filemanager" }
 )

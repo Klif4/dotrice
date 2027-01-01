@@ -21,10 +21,9 @@ import "../vaults"
 Scope {
     id: root
 
-    // @config Panels: Launcher
     // Settings
-    readonly property real zoom: 1.4 // size of everything in the panel
-    readonly property int columns: 4 // applications per line
+    readonly property real zoom: Style.settings.launcher_size // size of everything in the panel
+    readonly property int columns: Style.settings.launcher_columns // applications per line
     readonly property int rows: Math.min(6, // lines visible at once
         Math.floor(((win.screen?.height ?? 1080) - 2 * px(16) - 2 * Style.gap) / cellSize)) // that fit on the screen
     readonly property int cellSize: px(82) // square
