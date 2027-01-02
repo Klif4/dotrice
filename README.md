@@ -2,7 +2,7 @@
 
 My Hyprland desktop, organised by domain.
 
-- `settings/`: the settings, 8 short files with a comment for each value. Start here to change something
+- `settings/`: the settings, 9 short files with a comment for each value. Start here to change something
 - `hyprland.lua`: entry point, loads every domain
 - `hyprland/<domain>/`: how the desktop behaves (shortcuts, rules, scripts)
 - `kitty/`: the terminal
@@ -10,7 +10,7 @@ My Hyprland desktop, organised by domain.
 - `qt/`: look of the Qt apps (VLC...), written by the `qt6ct` program
 - `panels/`: the Quickshell panels, one folder per panel (`.qml`, commands, `.lua` for its shortcut)
 - `panels/shared/`: look and window shared by all the panels
-- `panels/config/`: the settings menu (`SUPER + H`, "Hypr Settings" in the launcher): opens a file of `settings/` in nvim
+- `panels/config/`: the settings menu (`SUPER + S`, "Hypr Settings" in the launcher): opens a file of `settings/` in nvim
 - `install.sh`: creates the links
 
 Not in the repo: my wallpapers (`~/Pictures/Wallpapers`), except the first one (`wallpapers/`), and the choices made in the wallpaper panel

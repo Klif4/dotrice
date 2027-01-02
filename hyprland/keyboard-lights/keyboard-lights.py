@@ -17,6 +17,7 @@ import sys
 import time
 
 PURPLE, CYAN, RED, GREEN, PINK = 0x8000FF, 0x00D4FF, 0xE01B24, 0x57E389, 0xFF3090
+YELLOW = 0xFFD000
 WHITE = 0xFFFFFF
 DIM = 0x737373  # the white keys while SUPER is held: low white (0x000000 = off)
 
@@ -34,13 +35,14 @@ SUPER_COLORS = {
     5: CYAN,     # E
     3: CYAN,     # C
     2: CYAN,     # B
-    25: CYAN,    # Y
+    25: YELLOW,  # Y
     41: CYAN,    # Space
     1: RED,      # Q
-    8: RED,      # H
+    19: RED,     # S
     10: GREEN,   # J
     11: GREEN,   # K
     12: RED,     # L
+    15: YELLOW,  # O
     # Workspaces, top row: one color per screen
     **dict.fromkeys(range(27, 31), GREEN),  # 1 to 4
     **dict.fromkeys(range(31, 35), PINK),   # 5 to 8

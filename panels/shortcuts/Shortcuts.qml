@@ -39,8 +39,7 @@ Scope {
     // Shortcuts without a description
     readonly property var missingNames: ({
         "65 right": "Increase window width", "65 left": "Reduce window width",
-        "65 down": "Increase window height", "65 up": "Reduce window height",
-        "65 s": "Move window to the scratchpad"
+        "65 down": "Increase window height", "65 up": "Reduce window height"
     })
 
     property bool shown: false

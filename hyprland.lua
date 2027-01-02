@@ -30,6 +30,7 @@ end
 hyprland("environment")
 hyprland("apps")
 hyprland("workspaces")
+hyprland("special-workspaces")
 hyprland("animations")
 hyprland("windows")
 hyprland("scrolling")

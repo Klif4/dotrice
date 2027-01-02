@@ -1,6 +1,6 @@
--- SUPER + H: config menu (Config.qml), also "Hypr Settings" in the launcher
+-- SUPER + S: config menu (Config.qml), also "Hypr Settings" in the launcher
 hl.bind(
-    mainMod .. " + H",
+    mainMod .. " + S",
     hl.dsp.exec_cmd("quickshell -p ~/.config/hypr-custom-rice/panels ipc call config toggle"),
     { description = "Open Hypr Settings" }
 )

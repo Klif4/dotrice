@@ -75,6 +75,13 @@ def words(text):
     return text
 
 
+def drawer(text):
+    parts = [part.strip() for part in text.split(",", 2)]
+    if len(parts) != 3 or not all(parts) or not re.fullmatch(r"\w+", parts[0]):
+        raise ValueError("key, class, command")
+    return dict(zip(("key", "class", "command"), parts))
+
+
 yes_no = choice(yes=True, no=False)
 percent = number(0, 100)
 minutes = number(0, 1440)
@@ -118,12 +125,21 @@ RULES = {
     "apps": {"terminal": words, "browser": words, "file_manager": words},
 }
 
+# Files where you choose the names: one value for the whole file, {name: ...}
+LISTS = {"special-workspaces": ("special_workspaces", drawer)}
+RESERVED = {"sharing-bar"}  # used by special-workspaces.lua
+
 
 # ---------------------------------------------------------------- Read
 
 def read_settings():
     values, problems = {}, []
-    for name, rules in RULES.items():
+    for name, rules in [*RULES.items(), *LISTS.items()]:
+        free = name in LISTS
+        if free:
+            list_name, read = rules
+            rules = {}
+            values[list_name] = {}
         file = f"{name}.conf"
         seen = set()
         for place, line in enumerate((HERE / file).read_text().splitlines(), 1):
@@ -133,6 +149,16 @@ def read_settings():
             key, equal, text = (part.strip() for part in line.partition("="))
             if not equal:
                 problems.append(f"{file}, line {place}: write it like this: name = value")
+            elif free:
+                try:
+                    if not re.fullmatch(r"[a-z0-9-]+", key) or key in RESERVED or key in values[list_name]:
+                        raise ValueError("another name (lowercase letters, numbers, dashes, used once)")
+                    value = read(text)
+                    if any(value["key"].lower() == other["key"].lower() for other in values[list_name].values()):
+                        raise ValueError("a key that is not already in this file")
+                    values[list_name][key] = value
+                except ValueError as expected:
+                    problems.append(f'{file}, line {place}: {key} = "{text}", expected: {expected}')
             elif key not in rules:
                 problems.append(f'{file}, line {place}: "{key}" is not a setting')
             else:
@@ -172,6 +198,8 @@ def for_templates(values):
 def lua(value):
     if isinstance(value, list):
         return "{ " + ", ".join(map(lua, value)) + " }"
+    if isinstance(value, dict):
+        return "{ " + ", ".join(f"[{lua(k)}] = {lua(v)}" for k, v in value.items()) + " }"
     return json.dumps(value, ensure_ascii=False)
 
 

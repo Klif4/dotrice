@@ -1,4 +1,5 @@
 -- Shortcuts that open applications. The terminal, browser and file manager: settings/apps.conf
+-- The apps with their own drawer (OBS, YouTube): settings/special-workspaces.conf
 
 -- SUPER + C: Claude Code.
 -- The actual command lives in ~/.local/share/applications/claude-code.desktop
@@ -6,14 +7,6 @@ hl.bind(
     mainMod .. " + C",
     hl.dsp.exec_cmd("gtk-launch claude-code.desktop"),
     { description = "Open Claude Code" }
-)
-
--- SUPER + Y: YouTube (Brave PWA)
--- The actual command lives in ~/.local/share/applications/brave-youtube.desktop
-hl.bind(
-    mainMod .. " + Y",
-    hl.dsp.exec_cmd("gtk-launch brave-youtube.desktop"),
-    { description = "Open YouTube" }
 )
 
 -- SUPER + SPACE: terminal

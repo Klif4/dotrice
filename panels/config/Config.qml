@@ -26,7 +26,8 @@ Scope {
         { file: "power",      icon: 0xF0594, title: "Power and night light", detail: "Lock, screen off, suspend, battery alerts, night light" },
         { file: "terminal",   icon: 0xF018D, title: "Terminal", detail: "Font, size, opacity, margin, history" },
         { file: "panels",     icon: 0xF056E, title: "Panels", detail: "Font, darkness, speed, launcher, notifications, Pomodoro" },
-        { file: "apps",       icon: 0xF003B, title: "Apps", detail: "Terminal, browser and file manager of the shortcuts" }
+        { file: "apps",       icon: 0xF003B, title: "Apps", detail: "Terminal, browser and file manager of the shortcuts" },
+        { file: "special-workspaces", icon: 0xF0328, title: "Special workspaces", detail: "Apps with their own drawer: key, class, command" }
     ]
 
     readonly property string folder: Quickshell.env("HOME") + "/.config/hypr-custom-rice/settings/"
