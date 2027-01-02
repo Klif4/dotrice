@@ -3,7 +3,10 @@
 hl.config({
     general = { resize_on_border = true }, -- drag a border with the mouse to resize
     dwindle = { preserve_split = true },
-    binds = { allow_workspace_cycles = true },
+    binds = {
+        allow_workspace_cycles = true,
+        movefocus_cycles_fullscreen = true, -- SUPER + arrows also work from a maximized window
+    },
     misc = {
         initial_workspace_tracking = 1, -- an app opens on the workspace it was started from
         on_focus_under_fullscreen  = 1,

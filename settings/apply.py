@@ -84,6 +84,7 @@ RULES = {
         "gap_between": number(0, 200), "gap_edges": number(0, 200),
         "border_size": number(0, 50), "corner_radius": number(0, 100),
         "window_width": number(10, 100), "width_steps": numbers(10, 100),
+        "center_window": yes_no,
         "inactive_opacity": number(10, 100), "inactive_darkness": percent,
         "blur": yes_no, "blur_strength": number(1, 10), "xray": yes_no,
         "shadow": yes_no, "shadow_size": number(0, 200),

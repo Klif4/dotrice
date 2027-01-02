@@ -40,6 +40,7 @@ SUPER_COLORS = {
     8: RED,      # H
     10: GREEN,   # J
     11: GREEN,   # K
+    12: RED,     # L
     # Workspaces, top row: one color per screen
     **dict.fromkeys(range(27, 31), GREEN),  # 1 to 4
     **dict.fromkeys(range(31, 35), PINK),   # 5 to 8

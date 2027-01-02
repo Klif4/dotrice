@@ -19,7 +19,7 @@ Scope {
 
     // file: settings/<file>.conf
     readonly property var entries: [
-        { file: "windows",    icon: 0xF05B2, title: "Windows", detail: "Gaps, borders, width, opacity, blur, shadow" },
+        { file: "windows",    icon: 0xF05B2, title: "Windows", detail: "Gaps, borders, width, centering, opacity, blur, shadow" },
         { file: "colors",     icon: 0xF03D8, title: "Colors", detail: "Main color, background, text, errors" },
         { file: "animations", icon: 0xF0E4E, title: "Animations", detail: "On or off, speed, style of the windows and workspaces" },
         { file: "mouse",      icon: 0xF037D, title: "Mouse and touchpad", detail: "Pointer speed, focus, scrolling, wheel" },

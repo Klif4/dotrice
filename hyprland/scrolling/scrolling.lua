@@ -1,10 +1,11 @@
--- Scrolling layout and mouse wheel.
+-- Scrolling layout (per workspace) and mouse wheel.
 
 -- Column widths: settings/windows.conf
 -- Scrolling is the default layout.
 -- Columns narrower than half the screen: the next one always sticks out at the edge.
 -- explicit_column_widths = steps used by SUPER + J / K
--- focus_fit_method = 0: the focused column is centered (1 = just brought into view).
+-- focus_fit_method (center_window in settings/windows.conf) = 0: the focused column is
+-- centered, 1: just brought into view.
 -- No effect when all the columns fit on the screen: they are centered as a group.
 -- focus_on_close = 2: closing a window goes back to the last used one. With centering,
 -- the default (0) skips a column when closing the first or the last one.
@@ -18,7 +19,7 @@ hl.config({
     scrolling = {
         column_width = settings.window_width / 100,
         explicit_column_widths = table.concat(widthSteps, ", "),
-        focus_fit_method = 0,
+        focus_fit_method = settings.center_window and 0 or 1,
         fullscreen_on_one_column = false,
         wrap_focus = false,
     },
@@ -32,6 +33,16 @@ local function is_scrolling()
     local ws = current_workspace()
     return ws ~= nil and ws.tiled_layout == "scrolling"
 end
+
+-- SUPER + L: switch the active workspace between dwindle and scrolling
+-- (back to scrolling everywhere when the config is reloaded)
+hl.bind(mainMod .. " + L", function()
+    local ws = current_workspace()
+    if not ws then return end
+    local layout = is_scrolling() and "dwindle" or "scrolling"
+    hl.workspace_rule({ workspace = ws.special and ws.name or tostring(ws.id), layout = layout })
+    hl.exec_cmd("notify-send -t 1500 -h string:x-canonical-private-synchronous:layout 'Workspace " .. ws.name .. "' 'Layout: " .. layout .. "'")
+end, { description = "Toggle scrolling layout on current workspace" })
 
 -- SUPER + J / K: narrower / wider column in scrolling, togglesplit / swapsplit otherwise
 hl.bind(mainMod .. " + J", function()

@@ -9,7 +9,7 @@ local function send(state)
 end
 
 -- non_consuming + transparent: the SUPER + ... shortcuts keep working, and the release
--- is seen even after one of them. locked: also seen when SUPER + L locks the screen.
+-- is seen even after one of them. locked: also seen when SUPER + CTRL + L locks the screen.
 hl.bind("Super_L", send("down"),
     { non_consuming = true, transparent = true, ignore_mods = true, locked = true, description = "Keyboard lights: show the shortcuts" })
 hl.bind("Super_L", send("up"),
